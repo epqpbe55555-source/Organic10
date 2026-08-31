@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Smart — Carboxylic Acids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EFEEE2;
+  --paper-2:#E7E4D4;
+  --line: rgba(32,43,46,0.14);
+  --ink:#202B2E;
+  --ink-soft:#54636A;
+  --acid:#AE3B2C;
+  --acid-dark:#8A2E22;
+  --teal:#2F6F5E;
+  --teal-dark:#204F42;
+  --gold:#C98A2C;
+  --card:#FBFAF4;
+  --radius:14px;
+  --serif: 'Fraunces', serif;
+  --sans: 'Inter', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.5;
+  min-height:100vh;
+}
+::selection{ background: var(--gold); color:var(--ink); }
+
+/* ---------- Header ---------- */
+header.top{
+  padding: 28px 20px 18px;
+  text-align:center;
+  border-bottom: 2px solid var(--ink);
+  background: linear-gradient(180deg, rgba(255,255,255,0.35), transparent);
+}
+header.top .eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:0.02em;
+  color:var(--acid);
+}
+header.top h1{
+  font-family:var(--serif);
+  font-weight:700;
+  font-style:normal;
+  font-size:clamp(32px,6vw,52px);
+  margin:6px 0 4px;
+  letter-spacing:-0.01em;
+}
+header.top h1 em{
+  font-style:italic;
+  color:var(--teal-dark);
+}
+header.top p.sub{
+  margin:0;
+  color:var(--ink-soft);
+  font-size:15px;
+  max-width:520px;
+  margin:0 auto;
+}
+
+/* ---------- Tabs ---------- */
+nav.tabs{
+  position:sticky; top:0; z-index:50;
+  display:flex;
+  overflow-x:auto;
+  gap:0;
+  background:var(--paper);
+  border-bottom: 2px solid var(--ink);
+  padding: 0 8px;
+  -webkit-overflow-scrolling: touch;
+}
+nav.tabs::-webkit-scrollbar{ display:none; }
+nav.tabs button{
+  flex: 0 0 auto;
+  font-family:var(--serif);
+  font-size:15px;
+  font-weight:600;
+  background:none;
+  border:none;
+  padding:14px 16px 12px;
+  cursor:pointer;
+  color:var(--ink-soft);
+  border-bottom:3px solid transparent;
+  white-space:nowrap;
+  transition: color .15s ease, border-color .15s ease;
+}
+nav.tabs button .num{
+  font-family:var(--mono);
+  font-size:11px;
+  color: var(--gold);
+  margin-right:6px;
+}
+nav.tabs button.active{
+  color:var(--ink);
+  border-bottom-color:var(--acid);
+}
+nav.tabs button:hover{ color:var(--ink); }
+
+main{ max-width:980px; margin:0 auto; padding:26px 18px 80px; }
+section.panel{ display:none; animation: fade .25s ease; }
+section.panel.active{ display:block; }
+@keyframes fade{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
+
+h2.section-title{
+  font-family:var(--serif);
+  font-size:clamp(24px,4vw,32px);
+  margin:0 0 4px;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:10px;
+}
+p.section-lede{ color:var(--ink-soft); margin:10px 0 26px; max-width:640px; font-size:14.5px;}
+
+/* ---------- Overview ---------- */
+.rule-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap:14px;
+}
+.rule-card{
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  position:relative;
+}
+.rule-card h3{
+  font-family:var(--serif);
+  font-size:16.5px;
+  margin:0 0 8px;
+  color:var(--acid-dark);
+}
+.rule-card ul{ margin:0; padding-left:18px; font-size:13.8px; color:var(--ink); }
+.rule-card li{ margin-bottom:5px; }
+.rule-card .formula{ font-family:var(--mono); background:var(--paper-2); padding:1px 5px; border-radius:4px; font-size:12.8px;}
+.rule-card.wide{ grid-column: 1 / -1; }
+
+/* ---------- Diagrams ---------- */
+.diagram-block{
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:22px;
+}
+.diagram-block h3{
+  font-family:var(--serif);
+  font-size:18px;
+  margin:0 0 4px;
+}
+.diagram-block .hint{ font-size:12.5px; color:var(--ink-soft); margin:0 0 14px; }
+.fg-svg-wrap{ display:flex; gap:24px; align-items:center; flex-wrap:wrap; justify-content:center; }
+.fg-part{ cursor:pointer; }
+.fg-label{
+  font-family:var(--mono); font-size:12px; background:var(--paper-2);
+  border:1px solid var(--line); border-radius:8px; padding:8px 12px; max-width:230px;
+  min-height:52px; display:flex; align-items:center;
+}
+table.data-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+table.data-table th{
+  text-align:left; font-family:var(--serif); font-size:13px; padding:8px 10px;
+  border-bottom:2px solid var(--ink); color:var(--ink-soft);
+}
+table.data-table td{ padding:9px 10px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:12.8px;}
+table.data-table td.name{ font-family:var(--sans); font-size:13px;}
+table.data-table tbody tr{ cursor:pointer; }
+table.data-table tbody tr:hover{ background:var(--paper-2); }
+table.data-table tbody tr.selected{ background:#F0DFC8; }
+.row-note{
+  margin-top:10px; font-size:13px; background:var(--paper-2); border-left:3px solid var(--gold);
+  padding:8px 12px; border-radius:6px; min-height:20px;
+}
+
+.toggle-row{ display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+.toggle-btn{
+  font-family:var(--sans); font-size:13px; font-weight:600; cursor:pointer;
+  border:1.5px solid var(--ink); background:var(--paper); padding:7px 14px; border-radius:999px;
+  color:var(--ink);
+}
+.toggle-btn.active{ background:var(--teal); color:#fff; border-color:var(--teal-dark); }
+
+.bars{ display:flex; flex-direction:column; gap:10px; }
+.bar-row{ display:grid; grid-template-columns: 120px 1fr 90px; align-items:center; gap:10px; cursor:pointer;}
+.bar-row .label{ font-size:13px; }
+.bar-track{ background:var(--paper-2); border-radius:6px; overflow:hidden; height:20px; border:1px solid var(--line);}
+.bar-fill{ height:100%; background:linear-gradient(90deg, var(--gold), var(--acid)); width:0; transition:width .6s ease; border-radius:6px 0 0 6px;}
+.bar-val{ font-family:var(--mono); font-size:12px; text-align:right; color:var(--ink-soft); }
+
+.prep-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+.prep-card{
+  border:1.5px solid var(--ink); border-radius:10px; padding:12px 14px; cursor:pointer; background:var(--paper);
+  transition: background .15s ease;
+}
+.prep-card h4{ margin:0 0 4px; font-family:var(--serif); font-size:14.5px; }
+.prep-card p{ margin:0; font-size:12.5px; color:var(--ink-soft); }
+.prep-detail{
+  margin-top:14px; font-size:13.5px; background:var(--paper-2); border-radius:8px; padding:12px 14px;
+  border-left:3px solid var(--teal); display:none;
+}
+.prep-detail.show{ display:block; }
+.prep-detail .scheme{ font-family:var(--mono); font-size:13px; display:block; margin-top:6px; color:var(--acid-dark);}
+
+/* ---------- Mini map ---------- */
+.map-wrap{ display:flex; flex-direction:column; gap:20px; }
+.map-canvas{
+  position:relative; width:100%; max-width:520px; aspect-ratio:1/1; margin:0 auto;
+  border:1.5px dashed var(--line); border-radius:50%;
+}
+.map-node{
+  position:absolute; transform:translate(-50%,-50%);
+  font-family:var(--serif); font-weight:600; font-size:12.5px;
+  background:var(--card); border:1.5px solid var(--ink); border-radius:999px;
+  padding:9px 13px; cursor:pointer; text-align:center; line-height:1.15;
+  box-shadow:2px 2px 0 var(--ink);
+  transition: background .15s ease, transform .12s ease;
+  max-width:120px;
+}
+.map-node:hover{ transform:translate(-50%,-50%) translateY(-2px); }
+.map-node.center{
+  background:var(--acid); color:#fff; border-color:var(--acid-dark); font-size:14px; max-width:140px; z-index:2;
+}
+.map-node.active{ background:var(--gold); }
+.map-panel{
+  border:1.5px solid var(--ink); border-radius:var(--radius); background:var(--card);
+  padding:18px 20px; min-height:120px;
+}
+.map-panel h3{ font-family:var(--serif); margin:0 0 8px; font-size:18px; color:var(--acid-dark); }
+.map-panel p{ margin:0; font-size:14px; }
+.map-panel ul{ margin:6px 0 0; padding-left:18px; font-size:13.8px; }
+
+/* ---------- Flashcards ---------- */
+.fc-controls{ display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;}
+.fc-progress{ font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); }
+.fc-stage{ perspective:1400px; max-width:560px; margin:0 auto; }
+.fc-card{
+  position:relative; height:260px; cursor:pointer;
+}
+.fc-inner{
+  position:relative; width:100%; height:100%; transition:transform .5s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;
+}
+.fc-card.flipped .fc-inner{ transform:rotateY(180deg); }
+.fc-face{
+  position:absolute; inset:0; backface-visibility:hidden;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--card);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:26px; font-size:16.5px;
+}
+.fc-face.front{ font-family:var(--serif); font-weight:600; }
+.fc-face.back{ transform:rotateY(180deg); background:var(--teal); color:#fff; font-size:14.5px; }
+.fc-tag{ position:absolute; top:12px; left:14px; font-family:var(--mono); font-size:11px; opacity:.6;}
+.fc-nav{ display:flex; justify-content:center; gap:10px; margin-top:16px; }
+.fc-nav button{
+  font-family:var(--sans); font-weight:600; font-size:13px; cursor:pointer;
+  border:1.5px solid var(--ink); background:var(--paper); padding:9px 16px; border-radius:8px;
+}
+.fc-nav button:hover{ background:var(--paper-2); }
+.fc-nav button.shuffle{ background:var(--gold); border-color:#a06f1f; }
+
+/* ---------- Quiz ---------- */
+.quiz-head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;}
+.quiz-score{ font-family:var(--mono); font-size:13px; background:var(--card); border:1.5px solid var(--ink); border-radius:8px; padding:6px 12px;}
+.q-card{
+  border:1.5px solid var(--ink); border-radius:var(--radius); background:var(--card); padding:16px 18px; margin-bottom:14px;
+}
+.q-card .q-num{ font-family:var(--mono); font-size:11.5px; color:var(--acid); }
+.q-card h4{ font-family:var(--serif); font-size:16px; margin:4px 0 12px; }
+.q-opts{ display:grid; gap:8px; }
+.q-opt{
+  text-align:left; font-family:var(--sans); font-size:13.8px; cursor:pointer;
+  border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:9px 12px;
+}
+.q-opt:hover{ border-color:var(--ink); }
+.q-opt.correct{ background:#DCEBD9; border-color:var(--teal); font-weight:600; }
+.q-opt.incorrect{ background:#F3D9D2; border-color:var(--acid); }
+.q-opt[disabled]{ cursor:default; }
+.quiz-footer{ display:flex; justify-content:center; margin-top:8px; }
+.quiz-footer button{
+  font-family:var(--sans); font-weight:700; font-size:14px; cursor:pointer;
+  border:1.5px solid var(--ink); background:var(--acid); color:#fff; padding:11px 22px; border-radius:8px;
+}
+
+/* ---------- Footer ---------- */
+footer.site{
+  text-align:center; padding:22px 12px 34px; font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+  border-top:2px solid var(--ink); margin-top:10px;
+}
+
+@media (max-width:600px){
+  .bar-row{ grid-template-columns: 90px 1fr 60px; }
+  .fc-card{ height:300px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">R—COOH · organic chemistry primer</div>
+  <h1>Study <em>Smart</em></h1>
+  <p class="sub">Carboxylic acids, distilled: rules, structures, and self-testing in one place.</p>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="active" data-target="overview"><span class="num">01</span>Overview</button>
+  <button data-target="diagrams"><span class="num">02</span>Interactive Diagrams</button>
+  <button data-target="minimap"><span class="num">03</span>Mini Map</button>
+  <button data-target="flashcards"><span class="num">04</span>Flash Cards</button>
+  <button data-target="quiz"><span class="num">05</span>Quiz Bank</button>
+</nav>
+
+<main>
+
+  <!-- ============ 1. OVERVIEW ============ -->
+  <section class="panel active" id="overview">
+    <h2 class="section-title">Overview</h2>
+    <p class="section-lede">Just the rules and facts that matter — no lecture.</p>
+
+    <div class="rule-grid">
+      <div class="rule-card">
+        <h3>Functional group</h3>
+        <ul>
+          <li>Carboxyl group <span class="formula">–COOH</span>: a carbonyl (C=O) fused with a hydroxyl (–OH) on the same carbon.</li>
+          <li>Aliphatic acids: <span class="formula">R–COOH</span>. Aromatic acids: <span class="formula">Ar–COOH</span>.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Naming rules</h3>
+        <ul>
+          <li>IUPAC: drop the <span class="formula">-e</span> of the parent alkane, add <span class="formula">-oic acid</span>.</li>
+          <li>Carboxyl carbon is always <span class="formula">C-1</span>.</li>
+          <li>Common names use Greek letters: α = C2, β = C3, γ = C4, δ = C5.</li>
+          <li><strong>Never</strong> mix Greek letters with IUPAC numbers, or Arabic numerals with common names.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Diacids &amp; aromatic acids</h3>
+        <ul>
+          <li>Two –COOH groups → IUPAC suffix <span class="formula">-dioic acid</span>.</li>
+          <li>All benzene-ring acids are named from the parent <strong>benzoic acid</strong>.</li>
+          <li>Methyl-substituted benzoic acids get the special name <strong>toluic acid</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Physical properties</h3>
+        <ul>
+          <li>Polar, hydrogen-bonding molecules — they dimerize, so they boil <strong>higher</strong> than alcohols of similar mass.</li>
+          <li>Water solubility: C1–C4 miscible → C5 partly soluble → higher acids virtually insoluble.</li>
+          <li>Odor: sharp (C1–C2) → unpleasant (C4–C6) → nearly odorless (low volatility) at higher mass.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>Acidity</h3>
+        <ul>
+          <li>pKa ≈ <strong>4–5</strong> — weaker than mineral acids, far stronger than alcohols (pKa ≈ 15–16).</li>
+          <li>The carboxylate anion is resonance-stabilized: charge is delocalized over <strong>two</strong> oxygens.</li>
+          <li>More stable anion → equilibrium shifts toward ionization → higher acidity.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card wide">
+        <h3>Substituent effects on acidity</h3>
+        <ul>
+          <li><strong>Electron-withdrawing groups (EWG)</strong> disperse the negative charge → stabilize the anion → <strong>increase</strong> acidity.</li>
+          <li><strong>Electron-donating groups (EDG)</strong> intensify the negative charge → destabilize the anion → <strong>decrease</strong> acidity.</li>
+          <li>Halogen strength order: <span class="formula">F &gt; Cl &gt; Br &gt; I</span>.</li>
+          <li>Effect fades with distance — a substituent nearer –COOH has a stronger effect than one farther away.</li>
+          <li>More substituents stack the effect: acetic &lt; chloroacetic &lt; dichloroacetic &lt; trichloroacetic acid.</li>
+        </ul>
+      </div>
+
+      <div class="rule-card wide">
+        <h3>Four ways to prepare a carboxylic acid</h3>
+        <ul>
+          <li><strong>Oxidize a 1° alcohol</strong> (KMnO4 or H2CrO4): alcohol → aldehyde → acid.</li>
+          <li><strong>Oxidize an alkylbenzene</strong> (KMnO4/KOH, heat, then H3O+) → benzoic acid.</li>
+          <li><strong>Grignard reagent + CO2</strong>, then acidify → adds one carbon to the chain.</li>
+          <li><strong>Nitrile hydrolysis</strong> (RC≡N + H2O, H+ or OH−) → RCOOH (or its carboxylate).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. INTERACTIVE DIAGRAMS ============ -->
+  <section class="panel" id="diagrams">
+    <h2 class="section-title">Interactive Diagrams</h2>
+    <p class="section-lede">Tap any part of a diagram, row, or bar to reveal more.</p>
+
+    <div class="diagram-block">
+      <h3>The carboxyl group</h3>
+      <p class="hint">Tap a piece of the molecule below.</p>
+      <div class="fg-svg-wrap">
+        <svg width="220" height="180" viewBox="0 0 220 180">
+          <line x1="110" y1="70" x2="110" y2="20" stroke="#2F6F5E" stroke-width="4"/>
+          <line x1="116" y1="70" x2="116" y2="20" stroke="#2F6F5E" stroke-width="4"/>
+          <text x="110" y="16" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#2F6F5E">O</text>
+          <line x1="105" y1="78" x2="55" y2="115" stroke="#202B2E" stroke-width="3"/>
+          <line x1="118" y1="78" x2="168" y2="115" stroke="#202B2E" stroke-width="3"/>
+          <circle class="fg-part" id="fg-c" data-label="carbonyl" cx="110" cy="78" r="22" fill="#FBFAF4" stroke="#202B2E" stroke-width="2" style="cursor:pointer"/>
+          <text x="110" y="83" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="#202B2E" style="pointer-events:none">C</text>
+          <circle class="fg-part" id="fg-r" data-label="r-group" cx="45" cy="128" r="24" fill="#E7E4D4" stroke="#202B2E" stroke-width="2" style="cursor:pointer"/>
+          <text x="45" y="133" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" fill="#202B2E" style="pointer-events:none">R</text>
+          <circle class="fg-part" id="fg-oh" data-label="hydroxyl" cx="178" cy="128" r="26" fill="#F0DFC8" stroke="#202B2E" stroke-width="2" style="cursor:pointer"/>
+          <text x="178" y="133" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" fill="#202B2E" style="pointer-events:none">OH</text>
+        </svg>
+        <div class="fg-label" id="fg-label">Tap the R group, the C=O, or the OH to see what each part does.</div>
+      </div>
+    </div>
+
+    <div class="diagram-block">
+      <h3>Table 1 — Aliphatic carboxylic acids</h3>
+      <p class="hint">Click a row.</p>
+      <table class="data-table" id="table1">
+        <thead><tr><th>C</th><th>Formula</th><th class="name">Common name</th><th class="name">IUPAC name</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row-note" id="table1-note">Select a row to see its α/β/γ… position note.</div>
+    </div>
+
+    <div class="diagram-block">
+      <h3>Table 2 — Aliphatic diacids</h3>
+      <p class="hint">Click a row.</p>
+      <table class="data-table" id="table2">
+        <thead><tr><th class="name">Formula</th><th class="name">Common name</th><th class="name">IUPAC name</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row-note" id="table2-note">Select a row for a quick fact.</div>
+    </div>
+
+    <div class="diagram-block">
+      <h3>cis / trans: the butenedioic acids</h3>
+      <p class="hint">Toggle between the two historic isomers.</p>
+      <div class="toggle-row">
+        <button class="toggle-btn active" data-iso="cis">Maleic acid (cis)</button>
+        <button class="toggle-btn" data-iso="trans">Fumaric acid (trans)</button>
+      </div>
+      <svg id="iso-svg" width="260" height="140" viewBox="0 0 260 140"></svg>
+      <div class="row-note" id="iso-note">Maleic acid — the two –COOH groups sit on the same side of the double bond.</div>
+    </div>
+
+    <div class="diagram-block">
+      <h3>Why the anion wins: resonance</h3>
+      <p class="hint">Toggle between the acid and its resonance-stabilized anion.</p>
+      <div class="toggle-row">
+        <button class="toggle-btn active" data-res="acid">R–COOH (acid)</button>
+        <button class="toggle-btn" data-res="anion">R–COO⁻ (anion)</button>
+      </div>
+      <svg id="res-svg" width="280" height="120" viewBox="0 0 280 120"></svg>
+      <div class="row-note" id="res-note">The un-ionized acid: charge is localized, no delocalization to show.</div>
+    </div>
+
+    <div class="diagram-block">
+      <h3>Substituent effect: relative acid strength</h3>
+      <p class="hint">Chlorine substitution on acetic acid, tap a bar for the number.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="diagram-block">
+      <h3>Four preparation routes</h3>
+      <p class="hint">Tap a card to expand its scheme.</p>
+      <div class="prep-grid" id="prep-grid"></div>
+      <div class="prep-detail" id="prep-detail"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. MINI MAP ============ -->
+  <section class="panel" id="minimap">
+    <h2 class="section-title">Mini Map</h2>
+    <p class="section-lede">Tap a topic — its summary opens in the panel below.</p>
+    <div class="map-wrap">
+      <div class="map-canvas" id="map-canvas">
+        <div class="map-node center" data-key="intro" style="left:50%; top:50%;">Carboxylic<br>Acids</div>
+      </div>
+      <div class="map-panel" id="map-panel">
+        <h3>Start here</h3>
+        <p>The –COOH functional group ties every topic on this map together. Tap any node above to open its summary here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. FLASH CARDS ============ -->
+  <section class="panel" id="flashcards">
+    <h2 class="section-title">Flash Cards</h2>
+    <p class="section-lede">Tap a card to flip it.</p>
+    <div class="fc-controls">
+      <div class="fc-progress" id="fc-progress">Card 1 / 1</div>
+    </div>
+    <div class="fc-stage">
+      <div class="fc-card" id="fc-card">
+        <div class="fc-inner">
+          <div class="fc-face front"><div><span class="fc-tag">Q</span><div id="fc-front"></div></div></div>
+          <div class="fc-face back"><div><span class="fc-tag" style="color:#fff;opacity:.7">A</span><div id="fc-back"></div></div></div>
+        </div>
+      </div>
+      <div class="fc-nav">
+        <button id="fc-prev">◂ Prev</button>
+        <button id="fc-flip">Flip</button>
+        <button id="fc-next">Next ▸</button>
+        <button class="shuffle" id="fc-shuffle">Shuffle</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. QUIZ BANK ============ -->
+  <section class="panel" id="quiz">
+    <h2 class="section-title">Quiz Bank</h2>
+    <p class="section-lede">32 questions covering the whole topic. Answer choices reshuffle every attempt.</p>
+    <div class="quiz-head">
+      <div class="quiz-score" id="quiz-score">Score: 0 / 0</div>
+      <button class="toggle-btn" id="quiz-reset">Restart quiz</button>
+    </div>
+    <div id="quiz-list"></div>
+    <div class="quiz-footer"><button id="quiz-reset-bottom">Restart quiz</button></div>
+  </section>
+
+</main>
+
+<footer class="site">© Anmar Taha — All rights reserved.</footer>
+
+<script>
+/* ---------------- Tab switching ---------------- */
+const tabButtons = document.querySelectorAll('#tabs button');
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById(btn.dataset.target).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ---------------- Functional group diagram ---------------- */
+const fgLabels = {
+  'r-group':'R — the rest of the carbon chain (or an aryl ring, Ar). This is what varies from one carboxylic acid to the next.',
+  'carbonyl':'C=O carbonyl carbon — this carbon is C-1 in every IUPAC name and always bears both the =O and the –OH.',
+  'hydroxyl':'–OH hydroxyl — the acidic proton comes from here. Losing this H⁺ gives the resonance-stabilized carboxylate anion.'
+};
+document.querySelectorAll('.fg-part').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    document.getElementById('fg-label').textContent = fgLabels[p.dataset.label];
+  });
+});
+
+/* ---------------- Table 1 ---------------- */
+const table1Data = [
+  {c:1, formula:'HCOOH', common:'Formic acid', iupac:'Methanoic acid', note:'No α carbon exists — it is the smallest possible carboxylic acid.'},
+  {c:2, formula:'CH3COOH', common:'Acetic acid', iupac:'Ethanoic acid', note:'C-2 is the α carbon.'},
+  {c:3, formula:'CH3CH2COOH', common:'Propionic acid', iupac:'Propanoic acid', note:'C-2 = α, C-3 = β.'},
+  {c:4, formula:'CH3CH2CH2COOH', common:'Butyric acid', iupac:'Butanoic acid', note:'C-2 = α, C-3 = β, C-4 = γ.'},
+  {c:5, formula:'CH3CH2CH2CH2COOH', common:'Valeric acid', iupac:'Pentanoic acid', note:'The first acid that is only partly soluble in water.'},
+  {c:6, formula:'CH3CH2CH2CH2CH2COOH', common:'Caproic acid', iupac:'Hexanoic acid', note:'C-2 = α, C-3 = β, C-4 = γ, C-5 = δ.'}
+];
+const t1body = document.querySelector('#table1 tbody');
+table1Data.forEach((row,i)=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${row.c}</td><td>${row.formula}</td><td class="name">${row.common}</td><td class="name">${row.iupac}</td>`;
+  tr.addEventListener('click', ()=>{
+    t1body.querySelectorAll('tr').forEach(r=>r.classList.remove('selected'));
+    tr.classList.add('selected');
+    document.getElementById('table1-note').textContent = `${row.common} (${row.iupac}) — ${row.note}`;
+  });
+  t1body.appendChild(tr);
+});
+
+/* ---------------- Table 2 ---------------- */
+const table2Data = [
+  {formula:'HOOC—COOH', common:'Oxalic acid', iupac:'Ethanedioic acid', note:'The simplest diacid — no CH2 spacer at all.'},
+  {formula:'HOOC—CH2—COOH', common:'Malonic acid', iupac:'Propanedioic acid', note:'One CH2 spacer between the two carboxyls.'},
+  {formula:'HOOC—(CH2)2—COOH', common:'Succinic acid', iupac:'Butanedioic acid', note:'Two CH2 spacers.'},
+  {formula:'HOOC—(CH2)3—COOH', common:'Glutaric acid', iupac:'Pentanedioic acid', note:'Three CH2 spacers.'},
+  {formula:'HOOC—(CH2)4—COOH', common:'Adipic acid', iupac:'Hexanedioic acid', note:'The commercially important one — used to manufacture nylon.'},
+  {formula:'HOOC—(CH2)5—COOH', common:'Pimelic acid', iupac:'Heptanedioic acid', note:'Five CH2 spacers — the longest listed here.'}
+];
+const t2body = document.querySelector('#table2 tbody');
+table2Data.forEach(row=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td class="name">${row.formula}</td><td class="name">${row.common}</td><td class="name">${row.iupac}</td>`;
+  tr.addEventListener('click', ()=>{
+    t2body.querySelectorAll('tr').forEach(r=>r.classList.remove('selected'));
+    tr.classList.add('selected');
+    document.getElementById('table2-note').textContent = `${row.common} (${row.iupac}) — ${row.note}`;
+  });
+  t2body.appendChild(tr);
+});
+
+/* ---------------- cis/trans toggle ---------------- */
+function drawIso(kind){
+  const svg = document.getElementById('iso-svg');
+  const note = document.getElementById('iso-note');
+  if(kind==='cis'){
+    svg.innerHTML = `
+      <line x1="90" y1="70" x2="170" y2="70" stroke="#202B2E" stroke-width="3"/>
+      <line x1="90" y1="76" x2="170" y2="76" stroke="#202B2E" stroke-width="3"/>
+      <line x1="90" y1="70" x2="55" y2="35" stroke="#202B2E" stroke-width="2"/>
+      <line x1="170" y1="70" x2="205" y2="35" stroke="#202B2E" stroke-width="2"/>
+      <line x1="90" y1="70" x2="55" y2="105" stroke="#AE3B2C" stroke-width="2"/>
+      <line x1="170" y1="70" x2="205" y2="105" stroke="#AE3B2C" stroke-width="2"/>
+      <text x="45" y="30" font-family="IBM Plex Mono" font-size="13">H</text>
+      <text x="200" y="30" font-family="IBM Plex Mono" font-size="13">H</text>
+      <text x="25" y="118" font-family="IBM Plex Mono" font-size="13" fill="#AE3B2C">COOH</text>
+      <text x="195" y="118" font-family="IBM Plex Mono" font-size="13" fill="#AE3B2C">COOH</text>`;
+    note.textContent = 'Maleic acid — the two –COOH groups sit on the same side of the double bond (cis).';
+  } else {
+    svg.innerHTML = `
+      <line x1="90" y1="70" x2="170" y2="70" stroke="#202B2E" stroke-width="3"/>
+      <line x1="90" y1="76" x2="170" y2="76" stroke="#202B2E" stroke-width="3"/>
+      <line x1="90" y1="70" x2="55" y2="35" stroke="#AE3B2C" stroke-width="2"/>
+      <line x1="170" y1="70" x2="205" y2="105" stroke="#AE3B2C" stroke-width="2"/>
+      <line x1="90" y1="70" x2="55" y2="105" stroke="#202B2E" stroke-width="2"/>
+      <line x1="170" y1="70" x2="205" y2="35" stroke="#202B2E" stroke-width="2"/>
+      <text x="20" y="30" font-family="IBM Plex Mono" font-size="13" fill="#AE3B2C">COOH</text>
+      <text x="200" y="118" font-family="IBM Plex Mono" font-size="13" fill="#AE3B2C">COOH</text>
+      <text x="45" y="118" font-family="IBM Plex Mono" font-size="13">H</text>
+      <text x="200" y="30" font-family="IBM Plex Mono" font-size="13">H</text>`;
+    note.textContent = 'Fumaric acid — the two –COOH groups sit on opposite sides of the double bond (trans).';
+  }
+}
+drawIso('cis');
+document.querySelectorAll('[data-iso]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-iso]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    drawIso(btn.dataset.iso);
+  });
+});
+
+/* ---------------- resonance toggle ---------------- */
+function drawRes(kind){
+  const svg = document.getElementById('res-svg');
+  const note = document.getElementById('res-note');
+  if(kind==='acid'){
+    svg.innerHTML = `
+      <text x="40" y="60" font-family="IBM Plex Mono" font-size="18">R</text>
+      <line x1="60" y1="55" x2="95" y2="55" stroke="#202B2E" stroke-width="2"/>
+      <text x="100" y="60" font-family="IBM Plex Mono" font-size="18">C</text>
+      <line x1="112" y1="45" x2="112" y2="20" stroke="#202B2E" stroke-width="2"/>
+      <line x1="118" y1="45" x2="118" y2="20" stroke="#202B2E" stroke-width="2"/>
+      <text x="107" y="16" font-family="IBM Plex Mono" font-size="16">O</text>
+      <line x1="118" y1="60" x2="150" y2="60" stroke="#202B2E" stroke-width="2"/>
+      <text x="155" y="65" font-family="IBM Plex Mono" font-size="16">O—H</text>`;
+    note.textContent = 'The un-ionized acid: charge is localized, no delocalization to show.';
+  } else {
+    svg.innerHTML = `
+      <text x="20" y="60" font-family="IBM Plex Mono" font-size="18">R</text>
+      <line x1="40" y1="55" x2="70" y2="55" stroke="#202B2E" stroke-width="2"/>
+      <text x="75" y="60" font-family="IBM Plex Mono" font-size="18">C</text>
+      <line x1="87" y1="45" x2="87" y2="20" stroke="#2F6F5E" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="80" y="16" font-family="IBM Plex Mono" font-size="15" fill="#2F6F5E">O^-½</text>
+      <line x1="95" y1="60" x2="122" y2="60" stroke="#2F6F5E" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="126" y="65" font-family="IBM Plex Mono" font-size="15" fill="#2F6F5E">O^-½</text>
+      <text x="160" y="45" font-family="Inter" font-size="12" fill="#54636A">charge shared</text>
+      <text x="160" y="60" font-family="Inter" font-size="12" fill="#54636A">across both O</text>`;
+    note.textContent = 'The carboxylate anion: the negative charge is delocalized over both oxygens by resonance — this is why it is more stable than an alkoxide.';
+  }
+}
+drawRes('acid');
+document.querySelectorAll('[data-res]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-res]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    drawRes(btn.dataset.res);
+  });
+});
+
+/* ---------------- Substituent bar chart ---------------- */
+const barData = [
+  {label:'Acetic acid', val:1, display:'1×'},
+  {label:'Chloroacetic acid', val:100, display:'~100×'},
+  {label:'Dichloroacetic acid', val:2000, display:'~2,000×'},
+  {label:'Trichloroacetic acid', val:12000, display:'>10,000×'}
+];
+const maxLog = Math.log10(barData[barData.length-1].val);
+const barsEl = document.getElementById('bars');
+barData.forEach(b=>{
+  const row = document.createElement('div');
+  row.className='bar-row';
+  row.innerHTML = `<div class="label">${b.label}</div><div class="bar-track"><div class="bar-fill" data-w="${(Math.log10(b.val)/maxLog*100).toFixed(1)}"></div></div><div class="bar-val">—</div>`;
+  row.addEventListener('click', ()=>{
+    row.querySelector('.bar-val').textContent = b.display;
+    row.querySelector('.bar-fill').style.width = row.querySelector('.bar-fill').dataset.w + '%';
+  });
+  barsEl.appendChild(row);
+});
+
+/* ---------------- Preparation routes ---------------- */
+const prepData = [
+  {title:'Oxidation of a 1° alcohol', short:'KMnO4 or H2CrO4', detail:'A primary alcohol is oxidized in two steps, first to an aldehyde and then to the carboxylic acid, usually under acidic conditions.', scheme:'R–CH2OH  --KMnO4-->  RCOOH  (via R–CHO)'},
+  {title:'Oxidation of an alkylbenzene', short:'KMnO4/KOH, heat', detail:'Any alkyl chain on a benzene ring is chewed back to a single carboxyl group directly on the ring, giving the potassium salt first, which is then acidified.', scheme:'Ar–CH2CH2CH3  --KMnO4/KOH, heat-->  Ar–COOK  --H3O+-->  Ar–COOH'},
+  {title:'Grignard reagent + CO2', short:'Adds one carbon', detail:'An organomagnesium compound attacks carbon dioxide to form a carboxylate salt, which is acidified to the free acid. This is the only route here that lengthens the chain by one carbon.', scheme:'R–MgX + CO2  --dry ether-->  R–COOMgX  --H3O+-->  RCOOH + Mg(OH)Br'},
+  {title:'Nitrile hydrolysis', short:'RC≡N + H2O', detail:'A nitrile (itself made from an alkyl halide + NaCN) is boiled with aqueous acid or base. Acidic conditions give the free acid directly; basic conditions give the carboxylate.', scheme:'RC≡N + H2O  --H+-->  RCOOH + NH4+\nRC≡N + H2O  --OH- -->  RCOO- + NH3'}
+];
+const prepGrid = document.getElementById('prep-grid');
+const prepDetail = document.getElementById('prep-detail');
+prepData.forEach(p=>{
+  const card = document.createElement('div');
+  card.className='prep-card';
+  card.innerHTML = `<h4>${p.title}</h4><p>${p.short}</p>`;
+  card.addEventListener('click', ()=>{
+    prepDetail.classList.add('show');
+    prepDetail.innerHTML = `<strong>${p.title}</strong><br>${p.detail}<span class="scheme">${p.scheme.replace(/\n/g,'<br>')}</span>`;
+  });
+  prepGrid.appendChild(card);
+});
+
+/* ---------------- Mini map ---------------- */
+const mapNodes = [
+  {key:'structure', label:'Structure', pos:[50,12], title:'Structure', body:'The carboxyl group –COOH combines a carbonyl (C=O) and a hydroxyl (–OH) on one carbon. It attaches to an alkyl group (R–COOH, aliphatic) or an aryl ring (Ar–COOH, aromatic).'},
+  {key:'nomenclature', label:'Nomenclature', pos:[76.87,23.13], title:'Nomenclature', body:'IUPAC: drop the alkane\'s -e, add -oic acid; the carboxyl carbon is always C-1. Common names use Greek letters (α=C2, β=C3, γ=C4, δ=C5) — never mix the two systems.'},
+  {key:'diacids', label:'Diacids', pos:[88,50], title:'Diacids', body:'Two –COOH groups take the IUPAC suffix -dioic acid (e.g. hexanedioic acid = adipic acid). Common diacids: oxalic, malonic, succinic, glutaric, adipic, pimelic. Adipic acid is used to manufacture nylon.'},
+  {key:'aromatic', label:'Aromatic acids', pos:[76.87,76.87], title:'Aromatic acids', body:'Benzene-ring carboxylic acids are named as derivatives of the parent, benzoic acid (C6H5COOH). Methylbenzoic acids are specially called toluic acids.'},
+  {key:'physical', label:'Physical properties', pos:[50,88], title:'Physical properties', body:'Hydrogen bonding lets two molecules dimerize, giving carboxylic acids higher boiling points than alcohols of similar mass. C1–C4 are water-miscible, C5 is partly soluble, higher acids are nearly insoluble. Odor is sharp for the smallest acids, unpleasant mid-chain, and nearly absent for higher (low-volatility) acids.'},
+  {key:'acidity', label:'Acidity', pos:[23.13,76.87], title:'Acidity', body:'pKa ≈ 4–5, far more acidic than alcohols (pKa ≈ 15–16) but weaker than mineral acids. The carboxylate anion is resonance-stabilized — its negative charge is delocalized over two oxygens, which is not possible for an alkoxide.'},
+  {key:'substituents', label:'Substituent effects', pos:[12,50], title:'Substituent effects', body:'Electron-withdrawing groups stabilize the anion and increase acidity; electron-donating groups do the opposite. Halogen strength: F > Cl > Br > I. Effects fade with distance from –COOH, and stack with more substituents (mono- < di- < trichloroacetic acid).'},
+  {key:'preparation', label:'Preparation', pos:[23.13,23.13], title:'Preparation', body:'Four routes: oxidize a 1° alcohol; oxidize an alkylbenzene; react a Grignard reagent with CO2 (adds one carbon); hydrolyze a nitrile (acid → RCOOH, base → RCOO−).'}
+];
+const canvas = document.getElementById('map-canvas');
+const panel = document.getElementById('map-panel');
+mapNodes.forEach(n=>{
+  const el = document.createElement('div');
+  el.className='map-node';
+  el.style.left = n.pos[0]+'%';
+  el.style.top = n.pos[1]+'%';
+  el.textContent = n.label;
+  el.addEventListener('click', ()=>{
+    document.querySelectorAll('.map-node').forEach(m=>m.classList.remove('active'));
+    el.classList.add('active');
+    panel.innerHTML = `<h3>${n.title}</h3><p>${n.body}</p>`;
+  });
+  canvas.appendChild(el);
+});
+document.querySelector('.map-node.center').addEventListener('click', ()=>{
+  document.querySelectorAll('.map-node').forEach(m=>m.classList.remove('active'));
+  panel.innerHTML = `<h3>Start here</h3><p>The –COOH functional group ties every topic on this map together. Tap any node above to open its summary here.</p>`;
+});
+
+/* ---------------- Flash cards ---------------- */
+let flashcards = [
+  ["What functional group defines a carboxylic acid?","–COOH — a carbonyl (C=O) and a hydroxyl (–OH) on the same carbon."],
+  ["General formula for aliphatic vs. aromatic carboxylic acids?","R–COOH (aliphatic) and Ar–COOH (aromatic)."],
+  ["IUPAC naming rule for carboxylic acids?","Take the longest chain containing –COOH as the parent, drop the alkane's -e, add -oic acid."],
+  ["How is the carboxyl carbon numbered in IUPAC names?","Always C-1."],
+  ["What do the Greek letters α, β, γ, δ represent?","Positions C2, C3, C4, C5 relative to –COOH — used only in common names, never mixed with IUPAC numbers."],
+  ["Formic acid — IUPAC name and word origin?","Methanoic acid; from Latin formica (ant)."],
+  ["IUPAC equivalents of acetic, propionic, butyric, valeric, caproic acid?","Ethanoic, propanoic, butanoic, pentanoic, hexanoic acid."],
+  ["What is the parent name for all benzene-ring carboxylic acids?","Benzoic acid."],
+  ["What are methylbenzoic acids called?","Toluic acids."],
+  ["IUPAC suffix for a compound with two –COOH groups?","-dioic acid."],
+  ["IUPAC names of oxalic, malonic, succinic, glutaric, adipic, pimelic acid?","Ethanedioic, propanedioic, butanedioic, pentanedioic, hexanedioic, heptanedioic acid."],
+  ["Which diacid is used to manufacture nylon?","Adipic acid."],
+  ["Common names of cis- and trans-2-butenedioic acid?","Maleic acid (cis) and fumaric acid (trans)."],
+  ["Why do carboxylic acids boil higher than alcohols of similar molar mass?","Two acid molecules form a cyclic dimer held by two hydrogen bonds, effectively doubling the mass being vaporized."],
+  ["Water solubility trend of aliphatic acids?","C1–C4 are miscible; C5 is partly soluble; higher acids are virtually insoluble."],
+  ["Why do higher carboxylic acids have little odor?","Low volatility."],
+  ["Typical pKa range of carboxylic acids?","4–5."],
+  ["pKa range of alcohols, for comparison?","About 15–16 — alcohols are far weaker acids."],
+  ["Why is a carboxylate anion more stable than an alkoxide ion?","Its negative charge is delocalized by resonance over two oxygen atoms instead of localized on one."],
+  ["How does an electron-withdrawing group (EWG) affect acidity?","Increases it — disperses and stabilizes the negative charge on the anion."],
+  ["How does an electron-donating group (EDG) affect acidity?","Decreases it — intensifies and destabilizes the negative charge."],
+  ["Halogen electronegativity order and its effect on acidity?","F > Cl > Br > I — the more electronegative the halogen, the greater the acidity increase."],
+  ["How does substituent distance from –COOH affect acidity?","The closer the substituent, the stronger the inductive effect and the greater the acidity."],
+  ["Relative acid strength: acetic vs. chloroacetic vs. trichloroacetic acid?","Chloroacetic acid ≈ 100× stronger than acetic acid; trichloroacetic acid is more than 10,000× stronger."],
+  ["Name the four general methods to prepare carboxylic acids.","Oxidation of primary alcohols; oxidation of alkylbenzenes; Grignard reagent + CO2; nitrile hydrolysis."],
+  ["Reagents for oxidizing a primary alcohol to a carboxylic acid?","KMnO4 or chromic acid (H2CrO4); the alcohol passes through an aldehyde on the way to the acid."],
+  ["How is toluene converted to benzoic acid?","KMnO4/KOH with heat gives potassium benzoate, then H3O+ liberates benzoic acid."],
+  ["What does the Grignard + CO2 route add to the carbon skeleton?","One extra carbon atom (R–MgX + CO2 → RCOOH after acidic workup)."],
+  ["What does acid-catalyzed hydrolysis of a nitrile give?","RCOOH + NH4+."],
+  ["What does base-catalyzed hydrolysis of a nitrile give?","RCOO⁻ (carboxylate ion) + NH3."],
+  ["How are aliphatic nitriles typically prepared?","From an alkyl halide + NaCN, often in DMSO — fast and exothermic at room temperature."]
+];
+let fcIndex = 0;
+const fcCard = document.getElementById('fc-card');
+const fcFront = document.getElementById('fc-front');
+const fcBack = document.getElementById('fc-back');
+const fcProgress = document.getElementById('fc-progress');
+function renderCard(){
+  fcCard.classList.remove('flipped');
+  fcFront.textContent = flashcards[fcIndex][0];
+  fcBack.textContent = flashcards[fcIndex][1];
+  fcProgress.textContent = `Card ${fcIndex+1} / ${flashcards.length}`;
+}
+fcCard.addEventListener('click', ()=> fcCard.classList.toggle('flipped'));
+document.getElementById('fc-flip').addEventListener('click', ()=> fcCard.classList.toggle('flipped'));
+document.getElementById('fc-next').addEventListener('click', ()=>{ fcIndex=(fcIndex+1)%flashcards.length; renderCard(); });
+document.getElementById('fc-prev').addEventListener('click', ()=>{ fcIndex=(fcIndex-1+flashcards.length)%flashcards.length; renderCard(); });
+document.getElementById('fc-shuffle').addEventListener('click', ()=>{
+  for(let i=flashcards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]]; }
+  fcIndex=0; renderCard();
+});
+renderCard();
+
+/* ---------------- Quiz bank ---------------- */
+const quizData = [
+  {q:"What two structural pieces make up the carboxyl group?", correct:"A carbonyl (C=O) and a hydroxyl (–OH) on the same carbon", wrong:["Two hydroxyl groups on adjacent carbons","A carbonyl and an amine group","Two carbonyl groups on the same carbon"]},
+  {q:"How is an aromatic carboxylic acid represented in general formula form?", correct:"Ar–COOH", wrong:["R–COOH","Ar–OH","R–CHO"]},
+  {q:"The IUPAC name of a carboxylic acid is formed by:", correct:"Dropping -e from the alkane name and adding -oic acid", wrong:["Adding -ol to the alkane name","Adding -al to the alkane name","Dropping -ane and adding -yne"]},
+  {q:"In an IUPAC name, the carboxyl carbon is always numbered:", correct:"C-1", wrong:["C-2","The highest number in the chain","It is not numbered"]},
+  {q:"In common nomenclature, the α carbon corresponds to which IUPAC-numbered carbon?", correct:"C-2", wrong:["C-1","C-3","C-4"]},
+  {q:"Which Greek letter corresponds to C-4 in common carboxylic acid names?", correct:"γ (gamma)", wrong:["α (alpha)","β (beta)","δ (delta)"]},
+  {q:"What is the IUPAC name of formic acid (HCOOH)?", correct:"Methanoic acid", wrong:["Ethanoic acid","Formanoic acid","Methanol acid"]},
+  {q:"What is the common name of CH3COOH?", correct:"Acetic acid", wrong:["Formic acid","Propionic acid","Butyric acid"]},
+  {q:"The IUPAC name for propionic acid (CH3CH2COOH) is:", correct:"Propanoic acid", wrong:["Propenoic acid","Butanoic acid","Propandioic acid"]},
+  {q:"Butyric acid (CH3CH2CH2COOH) is IUPAC-named:", correct:"Butanoic acid", wrong:["Pentanoic acid","Butenoic acid","Butyl acid"]},
+  {q:"Valeric acid corresponds to which IUPAC name?", correct:"Pentanoic acid", wrong:["Hexanoic acid","Butanoic acid","Valenoic acid"]},
+  {q:"Caproic acid (6 carbons) is IUPAC-named:", correct:"Hexanoic acid", wrong:["Heptanoic acid","Pentanoic acid","Caproanoic acid"]},
+  {q:"All benzene-ring carboxylic acids are named as derivatives of:", correct:"Benzoic acid", wrong:["Toluic acid","Formic acid","Phthalic acid"]},
+  {q:"Methylbenzoic acids are given the special name:", correct:"Toluic acid", wrong:["Xylic acid","Cresylic acid","Methanoic acid"]},
+  {q:"What IUPAC suffix is used for a compound with two –COOH groups?", correct:"-dioic acid", wrong:["-oic acid","-diol","-dial"]},
+  {q:"What is the common name of HOOC–COOH?", correct:"Oxalic acid", wrong:["Malonic acid","Succinic acid","Formic acid"]},
+  {q:"What is the IUPAC name of malonic acid?", correct:"Propanedioic acid", wrong:["Ethanedioic acid","Butanedioic acid","Pentanedioic acid"]},
+  {q:"Succinic acid, HOOC–(CH2)2–COOH, has the IUPAC name:", correct:"Butanedioic acid", wrong:["Propanedioic acid","Pentanedioic acid","Hexanedioic acid"]},
+  {q:"Which diacid is the key raw material for manufacturing nylon?", correct:"Adipic acid", wrong:["Oxalic acid","Malonic acid","Pimelic acid"]},
+  {q:"The cis isomer of 2-butenedioic acid is commonly called:", correct:"Maleic acid", wrong:["Fumaric acid","Succinic acid","Glutaric acid"]},
+  {q:"The trans isomer of 2-butenedioic acid is commonly called:", correct:"Fumaric acid", wrong:["Maleic acid","Malonic acid","Adipic acid"]},
+  {q:"Why do carboxylic acids have higher boiling points than alcohols of similar molar mass?", correct:"They form hydrogen-bonded dimers, effectively doubling the vaporizing mass", wrong:["They are non-polar and pack more tightly","They contain more carbon atoms on average","Their oxygen atoms are less electronegative"]},
+  {q:"Which aliphatic carboxylic acids are fully miscible with water?", correct:"The first four (C1–C4)", wrong:["Only the first two (C1–C2)","All of them, regardless of chain length","None — all carboxylic acids are insoluble"]},
+  {q:"Why do higher-molecular-weight carboxylic acids have little odor?", correct:"Because of their low volatility", wrong:["Because they are not polar","Because they lack a carbonyl group","Because they are strong acids"]},
+  {q:"What is the typical pKa range of carboxylic acids?", correct:"4–5", wrong:["8–9","0–1","15–16"]},
+  {q:"Roughly what pKa range do simple alcohols have?", correct:"15–16", wrong:["4–5","9–10","Negative values"]},
+  {q:"Why is the carboxylate anion more stable than an alkoxide anion?", correct:"Its negative charge is delocalized by resonance over two oxygen atoms", wrong:["It carries a smaller negative charge overall","It is not actually charged","Its oxygen atoms are less electronegative"]},
+  {q:"How does an electron-withdrawing substituent generally affect acidity?", correct:"It increases acidity by stabilizing the anion", wrong:["It decreases acidity by stabilizing the acid","It has no effect on acidity","It only affects boiling point, not acidity"]},
+  {q:"How does an electron-donating substituent generally affect acidity?", correct:"It decreases acidity by destabilizing the anion", wrong:["It increases acidity by stabilizing the anion","It has no effect on acidity","It converts the acid into an alcohol"]},
+  {q:"Which halogen substituent increases acidity the most?", correct:"Fluorine (F)", wrong:["Chlorine (Cl)","Bromine (Br)","Iodine (I)"]},
+  {q:"Between two isomers with the same EWG at different positions, which is more acidic?", correct:"The one with the substituent closer to –COOH", wrong:["The one with the substituent farther from –COOH","Both are equally acidic","Neither — position has no effect"]},
+  {q:"Roughly how much stronger is trichloroacetic acid than plain acetic acid?", correct:"More than 10,000 times stronger", wrong:["About 10 times stronger","About 100 times stronger","About the same strength"]},
+  {q:"Which of these is NOT one of the four general preparation methods for carboxylic acids described?", correct:"Reduction of an ester with LiAlH4", wrong:["Oxidation of a primary alcohol","Grignard reagent + CO2","Hydrolysis of a nitrile"]},
+  {q:"Oxidizing a primary alcohol to a carboxylic acid proceeds through which intermediate?", correct:"An aldehyde", wrong:["A ketone","An ether","An alkene"]},
+  {q:"Which reagents can oxidize a primary alcohol to a carboxylic acid?", correct:"KMnO4 or chromic acid (H2CrO4)", wrong:["NaBH4 or LiAlH4","HCl or H2SO4 alone","NaOH alone"]},
+  {q:"Oxidizing toluene with KMnO4/KOH and then treating with H3O+ produces:", correct:"Benzoic acid", wrong:["Toluic acid","Phenol","Benzaldehyde"]},
+  {q:"What does reacting a Grignard reagent with CO2 (then acidifying) add to the carbon skeleton?", correct:"One carbon atom", wrong:["Two carbon atoms","No new carbons","An oxygen-only group with no carbon"]},
+  {q:"Acid-catalyzed hydrolysis of a nitrile (RC≡N) produces:", correct:"RCOOH and NH4+", wrong:["RCOO− and NH3","RCH2NH2","RCHO and HCN"]},
+  {q:"Base-catalyzed hydrolysis of a nitrile produces:", correct:"RCOO− and NH3", wrong:["RCOOH and NH4+","RCONH2","RCH2OH"]},
+  {q:"Aliphatic nitriles are commonly prepared by reacting an alkyl halide with:", correct:"Sodium cyanide (NaCN)", wrong:["Sodium hydroxide (NaOH)","Potassium permanganate (KMnO4)","Ammonia (NH3)"]}
+];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+let score = 0, answered = 0;
+const quizList = document.getElementById('quiz-list');
+const scoreEl = document.getElementById('quiz-score');
+
+function updateScore(){ scoreEl.textContent = `Score: ${score} / ${answered}`; }
+
+function buildQuiz(){
+  quizList.innerHTML = '';
+  score = 0; answered = 0; updateScore();
+  quizData.forEach((item, idx)=>{
+    const options = shuffle([item.correct, ...item.wrong]);
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `<div class="q-num">Question ${idx+1}</div><h4>${item.q}</h4><div class="q-opts"></div>`;
+    const optWrap = card.querySelector('.q-opts');
+    options.forEach(opt=>{
+      const b = document.createElement('button');
+      b.className = 'q-opt';
+      b.textContent = opt;
+      b.addEventListener('click', ()=>{
+        const isCorrect = opt === item.correct;
+        optWrap.querySelectorAll('.q-opt').forEach(o=>{
+          o.disabled = true;
+          if(o.textContent === item.correct) o.classList.add('correct');
+        });
+        if(!isCorrect) b.classList.add('incorrect');
+        answered++;
+        if(isCorrect) score++;
+        updateScore();
+      });
+      optWrap.appendChild(b);
+    });
+    quizList.appendChild(card);
+  });
+}
+buildQuiz();
+document.getElementById('quiz-reset').addEventListener('click', buildQuiz);
+document.getElementById('quiz-reset-bottom').addEventListener('click', ()=>{ buildQuiz(); window.scrollTo({top:document.getElementById('quiz').offsetTop-70, behavior:'smooth'}); });
+
+/* animate bar fill widths after paint on diagrams tab first view */
+document.querySelector('[data-target="diagrams"]').addEventListener('click', ()=>{
+  setTimeout(()=>{}, 50);
+});
+</script>
+</body>
+</html>
