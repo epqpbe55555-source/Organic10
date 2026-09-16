@@ -497,7 +497,12 @@ footer.site{
   <!-- ============ 4. FLASH CARDS ============ -->
   <section class="panel" id="flashcards">
     <h2 class="section-title">Flash Cards</h2>
-    <p class="section-lede">Tap a card to flip it.</p>
+    <p class="section-lede">Pick a difficulty, then tap a card to flip it.</p>
+    <div class="toggle-row" id="fc-level-row">
+      <button class="toggle-btn active" data-fc-level="easy">Level 1 · Easy (60)</button>
+      <button class="toggle-btn" data-fc-level="medium">Level 2 · Medium (50)</button>
+      <button class="toggle-btn" data-fc-level="hard">Level 3 · Hard (40)</button>
+    </div>
     <div class="fc-controls">
       <div class="fc-progress" id="fc-progress">Card 1 / 1</div>
     </div>
@@ -520,7 +525,12 @@ footer.site{
   <!-- ============ 5. QUIZ BANK ============ -->
   <section class="panel" id="quiz">
     <h2 class="section-title">Quiz Bank</h2>
-    <p class="section-lede">32 questions covering the whole topic. Answer choices reshuffle every attempt.</p>
+    <p class="section-lede">Pick a difficulty. Answer choices reshuffle every attempt.</p>
+    <div class="toggle-row" id="quiz-level-row">
+      <button class="toggle-btn active" data-quiz-level="easy">Level 1 · Easy (60)</button>
+      <button class="toggle-btn" data-quiz-level="medium">Level 2 · Medium (50)</button>
+      <button class="toggle-btn" data-quiz-level="hard">Level 3 · Hard (40)</button>
+    </div>
     <div class="quiz-head">
       <div class="quiz-score" id="quiz-score">Score: 0 / 0</div>
       <button class="toggle-btn" id="quiz-reset">Restart quiz</button>
@@ -751,39 +761,168 @@ document.querySelector('.map-node.center').addEventListener('click', ()=>{
 });
 
 /* ---------------- Flash cards ---------------- */
-let flashcards = [
-  ["What functional group defines a carboxylic acid?","–COOH — a carbonyl (C=O) and a hydroxyl (–OH) on the same carbon."],
-  ["General formula for aliphatic vs. aromatic carboxylic acids?","R–COOH (aliphatic) and Ar–COOH (aromatic)."],
-  ["IUPAC naming rule for carboxylic acids?","Take the longest chain containing –COOH as the parent, drop the alkane's -e, add -oic acid."],
-  ["How is the carboxyl carbon numbered in IUPAC names?","Always C-1."],
-  ["What do the Greek letters α, β, γ, δ represent?","Positions C2, C3, C4, C5 relative to –COOH — used only in common names, never mixed with IUPAC numbers."],
-  ["Formic acid — IUPAC name and word origin?","Methanoic acid; from Latin formica (ant)."],
-  ["IUPAC equivalents of acetic, propionic, butyric, valeric, caproic acid?","Ethanoic, propanoic, butanoic, pentanoic, hexanoic acid."],
-  ["What is the parent name for all benzene-ring carboxylic acids?","Benzoic acid."],
-  ["What are methylbenzoic acids called?","Toluic acids."],
-  ["IUPAC suffix for a compound with two –COOH groups?","-dioic acid."],
-  ["IUPAC names of oxalic, malonic, succinic, glutaric, adipic, pimelic acid?","Ethanedioic, propanedioic, butanedioic, pentanedioic, hexanedioic, heptanedioic acid."],
-  ["Which diacid is used to manufacture nylon?","Adipic acid."],
-  ["Common names of cis- and trans-2-butenedioic acid?","Maleic acid (cis) and fumaric acid (trans)."],
-  ["Why do carboxylic acids boil higher than alcohols of similar molar mass?","Two acid molecules form a cyclic dimer held by two hydrogen bonds, effectively doubling the mass being vaporized."],
-  ["Water solubility trend of aliphatic acids?","C1–C4 are miscible; C5 is partly soluble; higher acids are virtually insoluble."],
-  ["Why do higher carboxylic acids have little odor?","Low volatility."],
-  ["Typical pKa range of carboxylic acids?","4–5."],
-  ["pKa range of alcohols, for comparison?","About 15–16 — alcohols are far weaker acids."],
-  ["Why is a carboxylate anion more stable than an alkoxide ion?","Its negative charge is delocalized by resonance over two oxygen atoms instead of localized on one."],
-  ["How does an electron-withdrawing group (EWG) affect acidity?","Increases it — disperses and stabilizes the negative charge on the anion."],
-  ["How does an electron-donating group (EDG) affect acidity?","Decreases it — intensifies and destabilizes the negative charge."],
-  ["Halogen electronegativity order and its effect on acidity?","F > Cl > Br > I — the more electronegative the halogen, the greater the acidity increase."],
-  ["How does substituent distance from –COOH affect acidity?","The closer the substituent, the stronger the inductive effect and the greater the acidity."],
-  ["Relative acid strength: acetic vs. chloroacetic vs. trichloroacetic acid?","Chloroacetic acid ≈ 100× stronger than acetic acid; trichloroacetic acid is more than 10,000× stronger."],
-  ["Name the four general methods to prepare carboxylic acids.","Oxidation of primary alcohols; oxidation of alkylbenzenes; Grignard reagent + CO2; nitrile hydrolysis."],
-  ["Reagents for oxidizing a primary alcohol to a carboxylic acid?","KMnO4 or chromic acid (H2CrO4); the alcohol passes through an aldehyde on the way to the acid."],
-  ["How is toluene converted to benzoic acid?","KMnO4/KOH with heat gives potassium benzoate, then H3O+ liberates benzoic acid."],
-  ["What does the Grignard + CO2 route add to the carbon skeleton?","One extra carbon atom (R–MgX + CO2 → RCOOH after acidic workup)."],
-  ["What does acid-catalyzed hydrolysis of a nitrile give?","RCOOH + NH4+."],
-  ["What does base-catalyzed hydrolysis of a nitrile give?","RCOO⁻ (carboxylate ion) + NH3."],
-  ["How are aliphatic nitriles typically prepared?","From an alkyl halide + NaCN, often in DMSO — fast and exothermic at room temperature."]
+const fcEasy = [
+  ["What functional group defines a carboxylic acid?", "The carboxyl group, –COOH."],
+  ["What two structural pieces combine to form the carboxyl group?", "A carbonyl (C=O) and a hydroxyl (–OH) on the same carbon."],
+  ["General formula of an aliphatic carboxylic acid?", "R–COOH."],
+  ["General formula of an aromatic carboxylic acid?", "Ar–COOH."],
+  ["What is the parent compound of all aromatic carboxylic acids called?", "Benzoic acid."],
+  ["What is the molecular formula of benzoic acid?", "C6H5COOH."],
+  ["What special name is given to methylbenzoic acids?", "Toluic acid."],
+  ["What suffix replaces the alkane's '-e' in IUPAC carboxylic acid names?", "-oic acid."],
+  ["Which carbon is always numbered C-1 in IUPAC carboxylic acid names?", "The carboxyl carbon."],
+  ["In common nomenclature, which IUPAC carbon does the α position correspond to?", "C-2."],
+  ["Which IUPAC carbon does the β position correspond to?", "C-3."],
+  ["Which IUPAC carbon does the γ position correspond to?", "C-4."],
+  ["Which IUPAC carbon does the δ position correspond to?", "C-5."],
+  ["What is the common name of HCOOH?", "Formic acid."],
+  ["What is the IUPAC name of HCOOH?", "Methanoic acid."],
+  ["What is the common name of CH3COOH?", "Acetic acid."],
+  ["What is the IUPAC name of CH3COOH?", "Ethanoic acid."],
+  ["What is the common name of CH3CH2COOH?", "Propionic acid."],
+  ["What is the IUPAC name of CH3CH2COOH?", "Propanoic acid."],
+  ["What is the common name of CH3CH2CH2COOH?", "Butyric acid."],
+  ["What is the IUPAC name of CH3CH2CH2COOH?", "Butanoic acid."],
+  ["What is the common name of the five-carbon acid CH3(CH2)3COOH?", "Valeric acid."],
+  ["What is the IUPAC name of the five-carbon acid CH3(CH2)3COOH?", "Pentanoic acid."],
+  ["What is the common name of the six-carbon acid CH3(CH2)4COOH?", "Caproic acid."],
+  ["What is the IUPAC name of the six-carbon acid CH3(CH2)4COOH?", "Hexanoic acid."],
+  ["The name of formic acid comes from the Latin word for what?", "Formica, meaning ant."],
+  ["What is the common name of HOOC–COOH?", "Oxalic acid."],
+  ["What is the IUPAC name of HOOC–COOH?", "Ethanedioic acid."],
+  ["What is the common name of HOOC–CH2–COOH?", "Malonic acid."],
+  ["What is the IUPAC name of malonic acid?", "Propanedioic acid."],
+  ["What is the common name of HOOC–(CH2)2–COOH?", "Succinic acid."],
+  ["What is the IUPAC name of succinic acid?", "Butanedioic acid."],
+  ["What is the common name of HOOC–(CH2)3–COOH?", "Glutaric acid."],
+  ["What is the IUPAC name of glutaric acid?", "Pentanedioic acid."],
+  ["What is the common name of HOOC–(CH2)4–COOH?", "Adipic acid."],
+  ["What is the IUPAC name of adipic acid?", "Hexanedioic acid."],
+  ["What is the common name of HOOC–(CH2)5–COOH?", "Pimelic acid."],
+  ["What is the IUPAC name of pimelic acid?", "Heptanedioic acid."],
+  ["What IUPAC suffix is used for a compound with two –COOH groups?", "-dioic acid."],
+  ["Which diacid is the key raw material for manufacturing nylon?", "Adipic acid."],
+  ["What is the common name of the cis isomer of 2-butenedioic acid?", "Maleic acid."],
+  ["What is the common name of the trans isomer of 2-butenedioic acid?", "Fumaric acid."],
+  ["Are carboxylic acid molecules polar or nonpolar?", "Polar."],
+  ["Can carboxylic acid molecules form hydrogen bonds?", "Yes, with each other and with other kinds of molecules."],
+  ["Which aliphatic carboxylic acids are fully miscible with water?", "The first four (C1–C4)."],
+  ["Is the five-carbon acid fully soluble in water?", "No, it is only partly soluble."],
+  ["Are higher (long-chain) carboxylic acids soluble in water?", "No, they are virtually insoluble."],
+  ["Why do higher carboxylic acids have little odor?", "Because of their low volatility."],
+  ["How are the odors of formic and acetic acid described?", "Sharp, irritating odors."],
+  ["How are the odors of butyric, valeric, and caproic acid described?", "Distinctly unpleasant odors."],
+  ["What is the typical pKa range of carboxylic acids?", "4 to 5."],
+  ["Do inorganic acids such as HCl have positive or negative pKa values?", "Negative pKa values."],
+  ["What is the typical pKa range of alcohols?", "About 15 to 16."],
+  ["Are carboxylic acids stronger or weaker acids than HCl?", "Weaker."],
+  ["Are carboxylic acids stronger or weaker acids than alcohols?", "Stronger."],
+  ["What is the anion formed when a carboxylic acid loses its acidic proton called?", "The carboxylate anion."],
+  ["What is the anion formed when an alcohol loses its proton called?", "The alkoxide anion."],
+  ["Which anion is more stable, the carboxylate anion or the alkoxide anion?", "The carboxylate anion."],
+  ["Does an electron-withdrawing substituent increase or decrease the acidity of a carboxylic acid?", "It increases acidity."],
+  ["Does an electron-donating substituent increase or decrease the acidity of a carboxylic acid?", "It decreases acidity."]
 ];
+
+const fcMedium = [
+  ["Why can Greek letters not be mixed with IUPAC numbers when naming carboxylic acids?", "Because Greek letters (α, β, γ…) belong strictly to the common-name system and Arabic numerals belong strictly to the IUPAC system — mixing the two conventions is not allowed."],
+  ["If a substituent sits on C-3 in IUPAC numbering, what Greek letter names that position in the common system?", "β (beta)."],
+  ["If a substituent sits on C-5 in IUPAC numbering, what Greek letter names that position in the common system?", "δ (delta)."],
+  ["In 3-bromobutanoic acid, on which carbon is the bromine substituent located?", "C-3 (the β carbon)."],
+  ["In 3,4-dichloropentanoic acid, how many chlorine atoms are present and at which positions?", "Two chlorine atoms, at C-3 and C-4."],
+  ["In 2-ethylbutanoic acid, at which carbon is the ethyl substituent attached?", "C-2 (the α carbon)."],
+  ["In 4-chlorobenzoic acid, where is the chlorine positioned relative to the –COOH group on the ring?", "Para (the 4-position)."],
+  ["What is the IUPAC name of the common-name compound α-methylbutyric acid?", "2-methylbutanoic acid."],
+  ["Applying the α/β Greek-letter system, what IUPAC name corresponds to α,β-dimethylvaleric acid?", "2,3-dimethylpentanoic acid."],
+  ["In γ-phenylbutyric acid, at which IUPAC-numbered carbon is the phenyl group attached, and what is its IUPAC name?", "C-4 (γ); its IUPAC name is 4-phenylbutanoic acid."],
+  ["Convert γ-chloro-α-methylbutyric acid into its IUPAC name.", "4-chloro-2-methylbutanoic acid."],
+  ["What common name is also used for α-hydroxypropionic acid?", "Lactic acid."],
+  ["At which carbon of lactic acid does the hydroxyl group sit, in both naming systems?", "C-2 (the α carbon)."],
+  ["In 3-(p-chlorophenyl)butanoic acid, at which carbon is the aryl substituent attached?", "C-3."],
+  ["Why is succinic acid's IUPAC name 'butanedioic acid' rather than dropping the final 'e' of butane?", "Because the diacid suffix '-dioic acid' retains the alkane's terminal 'e' (unlike the mono-acid suffix '-oic acid', which drops it)."],
+  ["Glutaric acid has the formula HOOC–(CH2)3–COOH; why is it named as a five-carbon (pentanedioic) acid?", "Because both carboxyl carbons are counted as part of the main chain, giving 3 CH2 carbons plus 2 carboxyl carbons = 5 total."],
+  ["Which has more carbons in its main chain, adipic acid or pimelic acid?", "Pimelic acid (7 carbons) has more than adipic acid (6 carbons)."],
+  ["Which of maleic acid and fumaric acid has both –COOH groups on the same side of the double bond?", "Maleic acid (the cis isomer)."],
+  ["Which of maleic acid and fumaric acid is the trans isomer?", "Fumaric acid."],
+  ["Why are maleic acid and fumaric acid historically significant in organic chemistry?", "They played a key role in the historic discovery of cis–trans (geometric) isomerism."],
+  ["Why are the first four aliphatic carboxylic acids miscible with water while the five-carbon acid is only partly soluble?", "As chain length increases, the growing nonpolar hydrocarbon portion begins to outweigh the polar carboxyl group's water-attracting effect, lowering solubility."],
+  ["Why do carboxylic acids have higher boiling points than alcohols of similar molecular weight?", "Two carboxylic acid molecules form a cyclic dimer held together by two hydrogen bonds, which effectively doubles the mass that must be vaporized."],
+  ["Why is a carboxylic acid a stronger acid than a comparable alcohol, even though both can donate a proton?", "Its conjugate base, the carboxylate anion, is resonance-stabilized by delocalization of charge over two oxygens, whereas the alkoxide anion's charge is localized on a single oxygen."],
+  ["What structural feature allows the carboxylate anion, but not the alkoxide anion, to delocalize its negative charge?", "The carboxylate has two equivalent oxygen atoms connected to the same carbon, allowing the charge and double-bond character to be shared between them by resonance."],
+  ["If one carboxylic acid has pKa 3.5 and another has pKa 4.5, which one ionizes more in water?", "The one with pKa 3.5, since a lower pKa corresponds to a stronger acid and greater ionization."],
+  ["How does an electron-withdrawing group increase acidity by acting on the O–H bond of the neutral acid?", "It pulls electron density away from the carboxyl group, increasing the polarity of the O–H bond and making the proton easier to remove."],
+  ["Between fluoroacetic acid and chloroacetic acid, which is more acidic, and why?", "Fluoroacetic acid, because fluorine is more electronegative than chlorine."],
+  ["Rank monochloroacetic, dichloroacetic, and trichloroacetic acid from weakest to strongest acid.", "Monochloroacetic acid < dichloroacetic acid < trichloroacetic acid."],
+  ["Approximately how many times stronger an acid is chloroacetic acid compared with acetic acid?", "About 100 times stronger."],
+  ["Approximately how many times stronger an acid is trichloroacetic acid compared with acetic acid?", "More than 10,000 times stronger."],
+  ["Between CH3ClCHCOOH and ClCH2CH2COOH, which is the stronger acid, and why?", "CH3ClCHCOOH, because its chlorine is closer to the –COOH group, giving a stronger inductive effect."],
+  ["Why does the inductive effect of a substituent weaken as its distance from –COOH increases?", "Because inductive electron withdrawal is transmitted through sigma bonds and its strength drops off with each additional bond separating the substituent from the carboxyl group."],
+  ["When a primary alcohol is oxidized to a carboxylic acid, what intermediate compound forms along the way?", "An aldehyde."],
+  ["Which two oxidizing agents does the source name for converting a primary alcohol to a carboxylic acid?", "Potassium permanganate (KMnO4) and chromic acid (H2CrO4)."],
+  ["What condition does the primary-alcohol oxidation reaction typically require?", "The presence of an acid catalyst."],
+  ["When toluene is treated with KMnO4/KOH under heat, what is the immediate product before acidification?", "Potassium benzoate (Ar–COOK)."],
+  ["What reagent converts the potassium carboxylate salt from alkylbenzene oxidation into the free carboxylic acid?", "Aqueous acid, H3O+."],
+  ["Why do both toluene and propylbenzene give the same final product, benzoic acid, on oxidation with KMnO4/KOH?", "Because the entire alkyl side chain on the ring is oxidized back to a single carboxyl group directly attached to the ring, regardless of the chain's original length."],
+  ["In the Grignard synthesis of a carboxylic acid, how many carbon atoms are added relative to the starting alkyl halide?", "One additional carbon atom."],
+  ["What solvent is specified for reacting a Grignard reagent with CO2?", "Dry ether."],
+  ["What is the immediate product, before acidification, when R–MgX reacts with CO2?", "A magnesium carboxylate salt, R–COOMgX."],
+  ["What two products form when the Grignard-derived carboxylate salt is treated with H3O+?", "RCOOH and Mg(OH)Br."],
+  ["What reagent reacts with an alkyl halide to form a nitrile in the source's nitrile synthesis?", "Sodium cyanide (NaCN)."],
+  ["What solvent allows the alkyl halide + NaCN reaction to proceed rapidly and exothermically at room temperature?", "Dimethyl sulfoxide (DMSO)."],
+  ["What functional group is present in a nitrile?", "The –C≡N group."],
+  ["What is the inorganic compound containing the nitrile-type group called?", "Cyanide."],
+  ["Under acid-catalyzed hydrolysis, what two products form from a nitrile (RC≡N + H2O)?", "RCOOH and NH4+."],
+  ["Under base-catalyzed hydrolysis, what two products form from a nitrile?", "RCOO− (the carboxylate ion) and NH3."],
+  ["Why is nitrile hydrolysis considered a two-step method for making a carboxylic acid from an alkyl halide?", "Because the alkyl halide must first be converted into a nitrile with NaCN, and only then is that nitrile hydrolyzed to yield the carboxylic acid."],
+  ["Which single reagent difference distinguishes the Grignard/CO2 route from the nitrile route for extending a chain by one carbon?", "The Grignard route uses carbon dioxide (CO2) as the added-carbon source, while the nitrile route uses cyanide (CN−, from NaCN)."]
+];
+
+const fcHard = [
+  ["Rank acetic, chloroacetic, dichloroacetic, and trichloroacetic acid in increasing acidity and explain the trend.", "Acetic acid < chloroacetic acid < dichloroacetic acid < trichloroacetic acid; each added electron-withdrawing chlorine further disperses and stabilizes the negative charge on the carboxylate anion, so acidity increases cumulatively with the number of chlorines."],
+  ["Explain, via resonance, why carboxylic acids (pKa ≈ 4–5) are so much more acidic than alcohols (pKa ≈ 15–16).", "The carboxylate anion delocalizes its negative charge by resonance over two equivalent oxygens, while the alkoxide anion's charge stays localized on one oxygen; the far greater stability of the carboxylate shifts the ionization equilibrium much further toward dissociation, producing the large pKa gap between the two classes."],
+  ["Predict and justify which is more acidic: 3-chlorobutanoic acid or 4-chlorobutanoic acid.", "3-chlorobutanoic acid is more acidic, because its chlorine is closer to the carboxyl group, and the inductive electron-withdrawing effect weakens with increasing distance from –COOH."],
+  ["Using the CH3ClCHCOOH vs. ClCH2CH2COOH comparison as a model, explain what two independent principles govern how strongly a chlorine substituent raises acidity.", "Two principles combine: (1) proximity — the closer the electron-withdrawing group is to –COOH, the stronger its inductive effect; and (2) electronegativity/number of substituents — more electronegative or more numerous electron-withdrawing groups stabilize the anion more, both increasing acidity."],
+  ["Trace, step by step, how 1-bromopropane could be converted into butanoic acid using the source's preparation methods.", "1-Bromopropane reacts with NaCN in DMSO to form butyronitrile (adding one carbon), which is then hydrolyzed with aqueous acid (H2O/H+) to give butanoic acid."],
+  ["Compare the Grignard route and the nitrile route for turning an alkyl halide into a one-carbon-longer carboxylic acid: what do they have in common, and what key reagent differs?", "Both routes add exactly one new carbon to the original alkyl skeleton. The Grignard route converts RX to RMgX, reacts it with CO2, then acidifies to RCOOH; the nitrile route reacts RX directly with NaCN to form RC≡N, then hydrolyzes it to RCOOH. The key difference is the carbon source: CO2 for the Grignard route versus cyanide (CN−) for the nitrile route."],
+  ["Explain why oxidizing a primary alcohol, R–CH2OH, gives a carboxylic acid only after passing through an aldehyde intermediate rather than forming the acid in one step.", "The source describes the oxidation as occurring in two stages: KMnO4 (or H2CrO4) first oxidizes the alcohol to the aldehyde, and further oxidation (with an acid catalyst present) then converts that aldehyde to the final carboxylic acid — the acid is the end product of a two-step sequence, not a single-step transformation."],
+  ["Following the pattern of Table 2's six diacids, derive the IUPAC name for a hypothetical straight-chain 8-carbon diacid, HOOC–(CH2)6–COOH.", "Octanedioic acid — continuing the ethanedioic → propanedioic → …→ heptanedioic pattern by one more carbon."],
+  ["An unknown diacid is identified as the trans isomer of 2-butenedioic acid. Give its common name and state why this compound class is historically important.", "It is fumaric acid; together with its cis isomer maleic acid, it played a historic role in the discovery of cis–trans (geometric) isomerism."],
+  ["Explain mechanistically why an electron-withdrawing group raises acidity, addressing both the neutral acid and its anion.", "In the neutral acid, an EWG pulls electron density away from the carboxyl group, polarizing (and weakening) the O–H bond so the proton ionizes more readily; in the resulting anion, the same electron-withdrawing character helps disperse and stabilize the negative charge, shifting the ionization equilibrium further toward dissociation — both effects raise acidity."],
+  ["Contrast how an EWG and an EDG each affect O–H bond polarity and anion stability.", "An EWG increases O–H bond polarity and stabilizes (disperses charge on) the resulting anion, increasing acidity; an EDG decreases O–H bond polarity by donating electron density and destabilizes (intensifies localized charge on) the anion, decreasing acidity."],
+  ["Given that trichloroacetic acid is over 10,000 times stronger than acetic acid, predict how trifluoroacetic acid's acidity would compare to trichloroacetic acid's, and justify.", "Trifluoroacetic acid would be expected to be even more acidic than trichloroacetic acid, because fluorine is more electronegative than chlorine and so exerts a stronger inductive electron-withdrawing pull, further stabilizing the carboxylate anion."],
+  ["Outline, with reagents, a complete synthesis of benzoic acid starting from toluene.", "Toluene (Ar–CH3) is treated with KMnO4/KOH under heat to form potassium benzoate (Ar–COOK); acidifying this salt with H3O+ then liberates benzoic acid (Ar–COOH)."],
+  ["Explain why oxidizing both toluene (1-carbon side chain) and propylbenzene (3-carbon side chain) with KMnO4/KOH gives the identical final product, benzoic acid.", "Strong oxidation degrades the entire alkyl side chain on the aromatic ring down to a single carboxyl carbon bonded directly to the ring, regardless of how long the original chain was, so both starting materials converge on the same product, benzoic acid."],
+  ["If the chlorine in 4-chlorobenzoic acid were instead moved to the ring carbon adjacent to the carboxyl-bearing carbon (the ortho position), what would the new compound be called?", "2-chlorobenzoic acid."],
+  ["Explain why 3,4-dichloropentanoic acid should be more acidic than unsubstituted pentanoic acid, and why the C-3 chlorine contributes more to that increase than the C-4 chlorine.", "Both chlorines are electron-withdrawing and inductively stabilize the carboxylate anion, raising acidity above that of pentanoic acid; the C-3 chlorine, being closer to –COOH than the C-4 chlorine, exerts the stronger inductive effect of the two."],
+  ["Identify what is wrong with the name '3-methylbutyric acid' and give two ways to correct it.", "It incorrectly mixes an Arabic numeral (3) with a common name (butyric acid); it should instead be written as either 'β-methylbutyric acid' (common name with Greek letter) or '3-methylbutanoic acid' (full IUPAC name with numeral)."],
+  ["Rank formic, acetic, propionic, and butyric acid by expected water solubility, and explain the underlying trend even though all four are still classified as miscible.", "Formic acid > acetic acid > propionic acid > butyric acid; although the source states the first four are all miscible with water, solubility still trends downward within that group as the nonpolar hydrocarbon portion of each successive acid grows larger."],
+  ["Explain, in terms of low volatility, why caproic acid's odor is still 'distinctly unpleasant' while acids beyond it have almost no odor at all.", "Caproic acid (6 carbons) is at the upper edge of the chain-length range that is still volatile enough to reach the nose and register as an unpleasant smell; acids longer than this become increasingly nonvolatile, so too little vapor escapes for any odor to be perceived."],
+  ["Base-catalyzed hydrolysis of an unknown nitrile yields sodium propanoate and ammonia. Identify the nitrile and the alkyl halide that would have produced it.", "The nitrile is propanenitrile (CH3CH2C≡N); base hydrolysis (RC≡N + OH− → RCOO− + NH3) of it gives propanoate. This nitrile would have been made by reacting ethyl halide (CH3CH2X) with NaCN."],
+  ["Compare the carbon-count change from alkyl halide to carboxylic acid for the Grignard route versus the nitrile route.", "Both routes add exactly one carbon to the original alkyl skeleton — the Grignard route via the carbon supplied by CO2, and the nitrile route via the carbon supplied by cyanide (CN−) — so an n-carbon alkyl halide becomes an (n+1)-carbon carboxylic acid by either method."],
+  ["Explain why representing the carboxylate ion with a single Lewis structure (charge fixed on one oxygen) misrepresents its true electronic structure.", "A single Lewis structure is only one resonance contributor; the actual carboxylate ion is a resonance hybrid in which the negative charge and double-bond character are shared equally between both oxygen atoms, and it is precisely this delocalization that gives the ion its extra stability over a localized alkoxide."],
+  ["Propose a systematic name for a benzoic acid bearing a chlorine at C-4 and a methyl group at C-3 relative to the carboxyl carbon (C-1).", "4-chloro-3-methylbenzoic acid."],
+  ["Rank the acidity of 2-fluoropropanoic acid, 2-chloropropanoic acid, and 3-chloropropanoic acid, explaining both comparisons involved.", "2-Fluoropropanoic acid > 2-chloropropanoic acid > 3-chloropropanoic acid: fluorine's greater electronegativity makes the first stronger than the second at the same position, and the shorter distance from –COOH makes the second stronger than the third."],
+  ["Explain why glutaric acid's IUPAC name keeps the final 'e' of 'pentane' (pentanedioic acid) while pentanoic acid drops it.", "Comparing the two naming series shown in the source, the mono-acid suffix '-oic acid' begins with a vowel sound, so the alkane's terminal 'e' is dropped to avoid a vowel clash (pentane → pentanoic acid); the diacid suffix '-dioic acid' is added onto the intact alkane stem instead, so the 'e' is retained (pentane → pentanedioic acid)."],
+  ["A carboxylic acid has an unusually low pKa of 2.9. Using substituent-effect principles from the source, propose a structural explanation.", "A pKa this far below the typical 4–5 range suggests the presence of one or more strongly electron-withdrawing substituents — such as halogens, especially fluorine, or several such groups, particularly if positioned close to the carboxyl group — that stabilize the carboxylate anion and boost acidity well beyond an unsubstituted acid."],
+  ["Place HCl, carboxylic acids, and alcohols in order of acid strength from strongest to weakest, based on the pKa information given.", "HCl (negative pKa, strongest) > carboxylic acids (pKa ≈ 4–5) > alcohols (pKa ≈ 15–16, weakest)."],
+  ["Explain why 4-chlorobenzoic acid should be more acidic than unsubstituted benzoic acid.", "Chlorine is electron-withdrawing; its inductive effect helps stabilize the negative charge on the carboxylate anion formed upon ionization, so 4-chlorobenzoic acid is more acidic than the unsubstituted parent, benzoic acid."],
+  ["Outline a synthesis route from ethanol to propanoic acid that adds exactly one carbon, using methods from the source.", "Ethanol is first converted to bromoethane (an alkyl halide), which is turned into a Grignard reagent (ethylmagnesium bromide) in dry ether; reacting this Grignard reagent with CO2 and then acidifying with H3O+ gives propanoic acid, one carbon longer than the starting two-carbon alcohol."],
+  ["Predict whether a carboxylic acid or its corresponding methyl ester (which lacks an O–H group) would have the higher boiling point at similar molecular weight, and explain why.", "The carboxylic acid would boil higher, because it can form strong cyclic hydrogen-bonded dimers through its O–H group, effectively doubling the vaporizing mass — an effect the ester cannot achieve since it has no O–H group to hydrogen-bond with another ester molecule in the same way."],
+  ["If a molecule carried both an electron-withdrawing group and an electron-donating group at similar distances from –COOH, what would the source's principles predict about the net effect on acidity?", "The two substituents would act in opposition — the EWG raising acidity by stabilizing the anion and polarizing the O–H bond, and the EDG lowering acidity by destabilizing the anion and reducing O–H polarity — so the net acidity change would depend on which inductive influence is stronger."],
+  ["Using the mono-, di-, and trichloroacetic acid data, justify why the number of electron-withdrawing substituents matters for acid strength, not just their presence.", "Each chlorine independently withdraws electron density and helps disperse the negative charge on the carboxylate anion; because these inductive contributions add up, going from one to two to three chlorines produces an increasingly large jump in acidity — from about 100-fold for one chlorine to over 10,000-fold for three."],
+  ["Compare 2,2-dichlorobutanoic acid and 3,4-dichlorobutanoic acid and predict which is the stronger acid.", "2,2-Dichlorobutanoic acid would be expected to be the stronger acid, since both chlorines sit on the carbon immediately next to the carboxyl group (C-2), maximizing the combined inductive effect, compared with chlorines split farther away at C-3 and C-4."],
+  ["Why must the ether used in the Grignard + CO2 reaction be 'dry'?", "Grignard reagents are highly reactive and are destroyed by even trace amounts of water; using dry (anhydrous) ether prevents the Grignard reagent from being quenched before it can react with CO2 as intended."],
+  ["Explain why acid-catalyzed nitrile hydrolysis gives a neutral carboxylic acid (RCOOH) while base-catalyzed hydrolysis gives the anionic carboxylate (RCOO−).", "Under acidic conditions the carboxylic acid product stays protonated, with NH4+ forming as the nitrogen-containing byproduct; under basic conditions, hydroxide ion deprotonates the acid as it forms, giving the carboxylate anion (RCOO−) alongside neutral ammonia (NH3), since a free acid cannot coexist with a base without a proton being transferred."],
+  ["Resolve this apparent contradiction: higher carboxylic acids can still hydrogen-bond through –COOH, yet they are virtually insoluble in water. Explain using the source's information.", "Higher acids retain the same polar, hydrogen-bonding carboxyl group as smaller acids, but their much longer nonpolar hydrocarbon chains dominate the molecule's overall behavior; the hydrophobic chain outweighs the modest water-attracting effect of the single –COOH group, so overall water solubility drops sharply even though hydrogen bonding at that one site is still possible."],
+  ["Design a synthesis of hexanoic acid starting from 1-bromopentane, and justify the reagent choice.", "Since 1-bromopentane (5 carbons) must become a 6-carbon acid, a one-carbon-extending method is needed: reacting it with NaCN in DMSO gives hexanenitrile, which is then hydrolyzed with aqueous acid to give hexanoic acid; alternatively, converting 1-bromopentane to its Grignard reagent and reacting with CO2, then acidifying, achieves the same one-carbon extension to hexanoic acid."],
+  ["Why do the Grignard/CO2 and nitrile-hydrolysis routes change the carbon count of the product, while alcohol oxidation and alkylbenzene oxidation do not?", "In alcohol oxidation, the same carbon bearing the –OH becomes the carboxyl carbon, adding no new carbon; in alkylbenzene oxidation, an existing side-chain carbon becomes the ring-attached –COOH carbon. By contrast, the Grignard route incorporates a new carbon from CO2, and the nitrile route incorporates a new carbon from cyanide (CN−), both of which were not present in the original alkyl halide."],
+  ["A compound is found to be about 100 times more acidic than acetic acid. Based on the source, what is the most likely identity of this compound?", "Chloroacetic acid — the source explicitly states it is about 100 times as strong an acid as acetic acid, consistent with a single strongly electron-withdrawing chlorine on the α-carbon."],
+  ["Synthesize the source's acidity discussion into one unified principle that predicts the relative strength of any substituted carboxylic acid.", "Any factor that stabilizes the developing negative charge on the carboxylate anion more than it stabilizes the neutral acid increases acidity; this stabilization is strengthened by (1) the resonance delocalization inherent to every carboxylate ion, (2) electron-withdrawing substituents (whose effect scales with electronegativity and with how many are present), and (3) the proximity of those substituents to –COOH, since inductive effects fall off with increasing distance through the chain."]
+];
+
+const fcLevels = { easy: fcEasy, medium: fcMedium, hard: fcHard };
+let fcCurrentLevel = 'easy';
+let flashcards = fcLevels[fcCurrentLevel].slice();
 let fcIndex = 0;
 const fcCard = document.getElementById('fc-card');
 const fcFront = document.getElementById('fc-front');
@@ -803,51 +942,181 @@ document.getElementById('fc-shuffle').addEventListener('click', ()=>{
   for(let i=flashcards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]]; }
   fcIndex=0; renderCard();
 });
+document.querySelectorAll('#fc-level-row [data-fc-level]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#fc-level-row [data-fc-level]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    fcCurrentLevel = btn.dataset.fcLevel;
+    flashcards = fcLevels[fcCurrentLevel].slice();
+    fcIndex = 0;
+    renderCard();
+  });
+});
 renderCard();
 
 /* ---------------- Quiz bank ---------------- */
-const quizData = [
-  {q:"What two structural pieces make up the carboxyl group?", correct:"A carbonyl (C=O) and a hydroxyl (–OH) on the same carbon", wrong:["Two hydroxyl groups on adjacent carbons","A carbonyl and an amine group","Two carbonyl groups on the same carbon"]},
-  {q:"How is an aromatic carboxylic acid represented in general formula form?", correct:"Ar–COOH", wrong:["R–COOH","Ar–OH","R–CHO"]},
-  {q:"The IUPAC name of a carboxylic acid is formed by:", correct:"Dropping -e from the alkane name and adding -oic acid", wrong:["Adding -ol to the alkane name","Adding -al to the alkane name","Dropping -ane and adding -yne"]},
-  {q:"In an IUPAC name, the carboxyl carbon is always numbered:", correct:"C-1", wrong:["C-2","The highest number in the chain","It is not numbered"]},
-  {q:"In common nomenclature, the α carbon corresponds to which IUPAC-numbered carbon?", correct:"C-2", wrong:["C-1","C-3","C-4"]},
-  {q:"Which Greek letter corresponds to C-4 in common carboxylic acid names?", correct:"γ (gamma)", wrong:["α (alpha)","β (beta)","δ (delta)"]},
-  {q:"What is the IUPAC name of formic acid (HCOOH)?", correct:"Methanoic acid", wrong:["Ethanoic acid","Formanoic acid","Methanol acid"]},
-  {q:"What is the common name of CH3COOH?", correct:"Acetic acid", wrong:["Formic acid","Propionic acid","Butyric acid"]},
-  {q:"The IUPAC name for propionic acid (CH3CH2COOH) is:", correct:"Propanoic acid", wrong:["Propenoic acid","Butanoic acid","Propandioic acid"]},
-  {q:"Butyric acid (CH3CH2CH2COOH) is IUPAC-named:", correct:"Butanoic acid", wrong:["Pentanoic acid","Butenoic acid","Butyl acid"]},
-  {q:"Valeric acid corresponds to which IUPAC name?", correct:"Pentanoic acid", wrong:["Hexanoic acid","Butanoic acid","Valenoic acid"]},
-  {q:"Caproic acid (6 carbons) is IUPAC-named:", correct:"Hexanoic acid", wrong:["Heptanoic acid","Pentanoic acid","Caproanoic acid"]},
-  {q:"All benzene-ring carboxylic acids are named as derivatives of:", correct:"Benzoic acid", wrong:["Toluic acid","Formic acid","Phthalic acid"]},
-  {q:"Methylbenzoic acids are given the special name:", correct:"Toluic acid", wrong:["Xylic acid","Cresylic acid","Methanoic acid"]},
-  {q:"What IUPAC suffix is used for a compound with two –COOH groups?", correct:"-dioic acid", wrong:["-oic acid","-diol","-dial"]},
-  {q:"What is the common name of HOOC–COOH?", correct:"Oxalic acid", wrong:["Malonic acid","Succinic acid","Formic acid"]},
-  {q:"What is the IUPAC name of malonic acid?", correct:"Propanedioic acid", wrong:["Ethanedioic acid","Butanedioic acid","Pentanedioic acid"]},
-  {q:"Succinic acid, HOOC–(CH2)2–COOH, has the IUPAC name:", correct:"Butanedioic acid", wrong:["Propanedioic acid","Pentanedioic acid","Hexanedioic acid"]},
-  {q:"Which diacid is the key raw material for manufacturing nylon?", correct:"Adipic acid", wrong:["Oxalic acid","Malonic acid","Pimelic acid"]},
-  {q:"The cis isomer of 2-butenedioic acid is commonly called:", correct:"Maleic acid", wrong:["Fumaric acid","Succinic acid","Glutaric acid"]},
-  {q:"The trans isomer of 2-butenedioic acid is commonly called:", correct:"Fumaric acid", wrong:["Maleic acid","Malonic acid","Adipic acid"]},
-  {q:"Why do carboxylic acids have higher boiling points than alcohols of similar molar mass?", correct:"They form hydrogen-bonded dimers, effectively doubling the vaporizing mass", wrong:["They are non-polar and pack more tightly","They contain more carbon atoms on average","Their oxygen atoms are less electronegative"]},
-  {q:"Which aliphatic carboxylic acids are fully miscible with water?", correct:"The first four (C1–C4)", wrong:["Only the first two (C1–C2)","All of them, regardless of chain length","None — all carboxylic acids are insoluble"]},
-  {q:"Why do higher-molecular-weight carboxylic acids have little odor?", correct:"Because of their low volatility", wrong:["Because they are not polar","Because they lack a carbonyl group","Because they are strong acids"]},
-  {q:"What is the typical pKa range of carboxylic acids?", correct:"4–5", wrong:["8–9","0–1","15–16"]},
-  {q:"Roughly what pKa range do simple alcohols have?", correct:"15–16", wrong:["4–5","9–10","Negative values"]},
-  {q:"Why is the carboxylate anion more stable than an alkoxide anion?", correct:"Its negative charge is delocalized by resonance over two oxygen atoms", wrong:["It carries a smaller negative charge overall","It is not actually charged","Its oxygen atoms are less electronegative"]},
-  {q:"How does an electron-withdrawing substituent generally affect acidity?", correct:"It increases acidity by stabilizing the anion", wrong:["It decreases acidity by stabilizing the acid","It has no effect on acidity","It only affects boiling point, not acidity"]},
-  {q:"How does an electron-donating substituent generally affect acidity?", correct:"It decreases acidity by destabilizing the anion", wrong:["It increases acidity by stabilizing the anion","It has no effect on acidity","It converts the acid into an alcohol"]},
-  {q:"Which halogen substituent increases acidity the most?", correct:"Fluorine (F)", wrong:["Chlorine (Cl)","Bromine (Br)","Iodine (I)"]},
-  {q:"Between two isomers with the same EWG at different positions, which is more acidic?", correct:"The one with the substituent closer to –COOH", wrong:["The one with the substituent farther from –COOH","Both are equally acidic","Neither — position has no effect"]},
-  {q:"Roughly how much stronger is trichloroacetic acid than plain acetic acid?", correct:"More than 10,000 times stronger", wrong:["About 10 times stronger","About 100 times stronger","About the same strength"]},
-  {q:"Which of these is NOT one of the four general preparation methods for carboxylic acids described?", correct:"Reduction of an ester with LiAlH4", wrong:["Oxidation of a primary alcohol","Grignard reagent + CO2","Hydrolysis of a nitrile"]},
-  {q:"Oxidizing a primary alcohol to a carboxylic acid proceeds through which intermediate?", correct:"An aldehyde", wrong:["A ketone","An ether","An alkene"]},
-  {q:"Which reagents can oxidize a primary alcohol to a carboxylic acid?", correct:"KMnO4 or chromic acid (H2CrO4)", wrong:["NaBH4 or LiAlH4","HCl or H2SO4 alone","NaOH alone"]},
-  {q:"Oxidizing toluene with KMnO4/KOH and then treating with H3O+ produces:", correct:"Benzoic acid", wrong:["Toluic acid","Phenol","Benzaldehyde"]},
-  {q:"What does reacting a Grignard reagent with CO2 (then acidifying) add to the carbon skeleton?", correct:"One carbon atom", wrong:["Two carbon atoms","No new carbons","An oxygen-only group with no carbon"]},
-  {q:"Acid-catalyzed hydrolysis of a nitrile (RC≡N) produces:", correct:"RCOOH and NH4+", wrong:["RCOO− and NH3","RCH2NH2","RCHO and HCN"]},
-  {q:"Base-catalyzed hydrolysis of a nitrile produces:", correct:"RCOO− and NH3", wrong:["RCOOH and NH4+","RCONH2","RCH2OH"]},
-  {q:"Aliphatic nitriles are commonly prepared by reacting an alkyl halide with:", correct:"Sodium cyanide (NaCN)", wrong:["Sodium hydroxide (NaOH)","Potassium permanganate (KMnO4)","Ammonia (NH3)"]}
+const quizEasy = [
+  {"q": "What two structural pieces make up the carboxyl group?", "correct": "A carbonyl (C=O) and a hydroxyl (–OH) on the same carbon", "wrong": ["Two hydroxyl groups on adjacent carbons", "A carbonyl and an amine group", "Two carbonyl groups on the same carbon"]},
+  {"q": "How is an aliphatic carboxylic acid represented in general formula form?", "correct": "R–COOH", "wrong": ["Ar–COOH", "R–OH", "R–CHO"]},
+  {"q": "How is an aromatic carboxylic acid represented in general formula form?", "correct": "Ar–COOH", "wrong": ["R–COOH", "Ar–OH", "Ar–CHO"]},
+  {"q": "What is the parent compound of all aromatic carboxylic acids called?", "correct": "Benzoic acid", "wrong": ["Toluic acid", "Formic acid", "Phthalic acid"]},
+  {"q": "What is the molecular formula of benzoic acid?", "correct": "C6H5COOH", "wrong": ["C6H6", "C6H5OH", "C6H5CHO"]},
+  {"q": "What special name is given to methylbenzoic acids?", "correct": "Toluic acid", "wrong": ["Xylic acid", "Cresylic acid", "Methanoic acid"]},
+  {"q": "The IUPAC name of a carboxylic acid is formed by:", "correct": "Dropping -e from the alkane name and adding -oic acid", "wrong": ["Adding -ol to the alkane name", "Adding -al to the alkane name", "Dropping -ane and adding -yne"]},
+  {"q": "In an IUPAC name, the carboxyl carbon is always numbered:", "correct": "C-1", "wrong": ["C-2", "The highest number in the chain", "It is not numbered"]},
+  {"q": "In common nomenclature, the α carbon corresponds to which IUPAC-numbered carbon?", "correct": "C-2", "wrong": ["C-1", "C-3", "C-4"]},
+  {"q": "Which Greek letter corresponds to C-3 in common carboxylic acid names?", "correct": "β (beta)", "wrong": ["α (alpha)", "γ (gamma)", "δ (delta)"]},
+  {"q": "Which Greek letter corresponds to C-4 in common carboxylic acid names?", "correct": "γ (gamma)", "wrong": ["α (alpha)", "β (beta)", "δ (delta)"]},
+  {"q": "Which Greek letter corresponds to C-5 in common carboxylic acid names?", "correct": "δ (delta)", "wrong": ["α (alpha)", "β (beta)", "γ (gamma)"]},
+  {"q": "What is the IUPAC name of formic acid (HCOOH)?", "correct": "Methanoic acid", "wrong": ["Ethanoic acid", "Formanoic acid", "Methanol acid"]},
+  {"q": "What is the common name of CH3COOH?", "correct": "Acetic acid", "wrong": ["Formic acid", "Propionic acid", "Butyric acid"]},
+  {"q": "What is the IUPAC name of CH3COOH?", "correct": "Ethanoic acid", "wrong": ["Methanoic acid", "Propanoic acid", "Ethandioic acid"]},
+  {"q": "What is the common name of CH3CH2COOH?", "correct": "Propionic acid", "wrong": ["Acetic acid", "Butyric acid", "Valeric acid"]},
+  {"q": "The IUPAC name for propionic acid (CH3CH2COOH) is:", "correct": "Propanoic acid", "wrong": ["Propenoic acid", "Butanoic acid", "Propandioic acid"]},
+  {"q": "What is the common name of CH3CH2CH2COOH?", "correct": "Butyric acid", "wrong": ["Propionic acid", "Valeric acid", "Caproic acid"]},
+  {"q": "Butyric acid (CH3CH2CH2COOH) is IUPAC-named:", "correct": "Butanoic acid", "wrong": ["Pentanoic acid", "Butenoic acid", "Butyl acid"]},
+  {"q": "Valeric acid corresponds to which IUPAC name?", "correct": "Pentanoic acid", "wrong": ["Hexanoic acid", "Butanoic acid", "Valenoic acid"]},
+  {"q": "What is the common name of the six-carbon acid CH3(CH2)4COOH?", "correct": "Caproic acid", "wrong": ["Valeric acid", "Pimelic acid", "Adipic acid"]},
+  {"q": "Caproic acid (6 carbons) is IUPAC-named:", "correct": "Hexanoic acid", "wrong": ["Heptanoic acid", "Pentanoic acid", "Caproanoic acid"]},
+  {"q": "Formic acid's name derives from the Latin word for:", "correct": "Ant (formica)", "wrong": ["Vinegar", "Bitter", "Sour milk"]},
+  {"q": "What is the common name of HOOC–COOH?", "correct": "Oxalic acid", "wrong": ["Malonic acid", "Succinic acid", "Formic acid"]},
+  {"q": "What is the IUPAC name of oxalic acid (HOOC–COOH)?", "correct": "Ethanedioic acid", "wrong": ["Propanedioic acid", "Methanedioic acid", "Butanedioic acid"]},
+  {"q": "What is the common name of HOOC–CH2–COOH?", "correct": "Malonic acid", "wrong": ["Oxalic acid", "Succinic acid", "Glutaric acid"]},
+  {"q": "What is the IUPAC name of malonic acid?", "correct": "Propanedioic acid", "wrong": ["Ethanedioic acid", "Butanedioic acid", "Pentanedioic acid"]},
+  {"q": "Succinic acid, HOOC–(CH2)2–COOH, has the IUPAC name:", "correct": "Butanedioic acid", "wrong": ["Propanedioic acid", "Pentanedioic acid", "Hexanedioic acid"]},
+  {"q": "What is the common name of HOOC–(CH2)3–COOH?", "correct": "Glutaric acid", "wrong": ["Succinic acid", "Adipic acid", "Pimelic acid"]},
+  {"q": "What is the IUPAC name of glutaric acid?", "correct": "Pentanedioic acid", "wrong": ["Butanedioic acid", "Hexanedioic acid", "Heptanedioic acid"]},
+  {"q": "What is the common name of HOOC–(CH2)4–COOH?", "correct": "Adipic acid", "wrong": ["Glutaric acid", "Pimelic acid", "Malonic acid"]},
+  {"q": "What is the IUPAC name of adipic acid?", "correct": "Hexanedioic acid", "wrong": ["Pentanedioic acid", "Heptanedioic acid", "Butanedioic acid"]},
+  {"q": "What is the common name of HOOC–(CH2)5–COOH?", "correct": "Pimelic acid", "wrong": ["Adipic acid", "Glutaric acid", "Succinic acid"]},
+  {"q": "What is the IUPAC name of pimelic acid?", "correct": "Heptanedioic acid", "wrong": ["Hexanedioic acid", "Pentanedioic acid", "Octanedioic acid"]},
+  {"q": "What IUPAC suffix is used for a compound with two –COOH groups?", "correct": "-dioic acid", "wrong": ["-oic acid", "-diol", "-dial"]},
+  {"q": "Which diacid is the key raw material for manufacturing nylon?", "correct": "Adipic acid", "wrong": ["Oxalic acid", "Malonic acid", "Pimelic acid"]},
+  {"q": "The cis isomer of 2-butenedioic acid is commonly called:", "correct": "Maleic acid", "wrong": ["Fumaric acid", "Succinic acid", "Glutaric acid"]},
+  {"q": "The trans isomer of 2-butenedioic acid is commonly called:", "correct": "Fumaric acid", "wrong": ["Maleic acid", "Malonic acid", "Adipic acid"]},
+  {"q": "Carboxylic acid molecules are best described as:", "correct": "Polar", "wrong": ["Nonpolar", "Ionic only", "Neutral and unreactive"]},
+  {"q": "Carboxylic acid molecules can form hydrogen bonds with:", "correct": "Each other and with other kinds of molecules", "wrong": ["Only with other carboxylic acids", "Only with metals", "They cannot form hydrogen bonds"]},
+  {"q": "Which aliphatic carboxylic acids are fully miscible with water?", "correct": "The first four (C1–C4)", "wrong": ["Only the first two (C1–C2)", "All of them, regardless of chain length", "None — all carboxylic acids are insoluble"]},
+  {"q": "How soluble in water is the five-carbon (C5) aliphatic acid?", "correct": "Partly soluble", "wrong": ["Fully miscible", "Virtually insoluble", "Completely reactive with water"]},
+  {"q": "Higher (long-chain) aliphatic carboxylic acids are, in water:", "correct": "Virtually insoluble", "wrong": ["Fully miscible", "Explosively reactive", "Only soluble when heated"]},
+  {"q": "Why do higher-molecular-weight carboxylic acids have little odor?", "correct": "Because of their low volatility", "wrong": ["Because they are not polar", "Because they lack a carbonyl group", "Because they are strong acids"]},
+  {"q": "The odors of formic and acetic acid are described as:", "correct": "Sharp, irritating", "wrong": ["Sweet and pleasant", "Odorless", "Distinctly unpleasant only"]},
+  {"q": "The odors of butyric, valeric, and caproic acid are described as:", "correct": "Distinctly unpleasant", "wrong": ["Sharp and irritating", "Odorless", "Sweet, fruity"]},
+  {"q": "What is the typical pKa range of carboxylic acids?", "correct": "4–5", "wrong": ["8–9", "0–1", "15–16"]},
+  {"q": "Inorganic acids such as HCl have pKa values that are:", "correct": "Negative", "wrong": ["Between 4 and 5", "Between 15 and 16", "Always positive and large"]},
+  {"q": "Roughly what pKa range do simple alcohols have?", "correct": "15–16", "wrong": ["4–5", "9–10", "Negative values"]},
+  {"q": "Compared with HCl, carboxylic acids are:", "correct": "Weaker acids", "wrong": ["Stronger acids", "Equally strong acids", "Not acids at all"]},
+  {"q": "Compared with alcohols, carboxylic acids are:", "correct": "Stronger acids", "wrong": ["Weaker acids", "Equally strong acids", "Non-acidic"]},
+  {"q": "The anion formed when a carboxylic acid loses its acidic proton is called the:", "correct": "Carboxylate anion", "wrong": ["Alkoxide anion", "Carbonyl anion", "Hydroxide anion"]},
+  {"q": "The anion formed when an alcohol loses its proton is called the:", "correct": "Alkoxide anion", "wrong": ["Carboxylate anion", "Ester anion", "Peroxide anion"]},
+  {"q": "Which anion is more stable, the carboxylate anion or the alkoxide anion?", "correct": "The carboxylate anion", "wrong": ["The alkoxide anion", "They are equally stable", "Neither is stable"]},
+  {"q": "An electron-withdrawing substituent on a carboxylic acid generally:", "correct": "Increases acidity by stabilizing the anion", "wrong": ["Decreases acidity by stabilizing the acid", "Has no effect on acidity", "Converts the acid into an alcohol"]},
+  {"q": "An electron-donating substituent on a carboxylic acid generally:", "correct": "Decreases acidity by destabilizing the anion", "wrong": ["Increases acidity by stabilizing the anion", "Has no effect on acidity", "Only affects boiling point"]},
+  {"q": "Which of these acids is used to describe the compound with formula CH3CH2CH2CH2COOH?", "correct": "Valeric acid (pentanoic acid)", "wrong": ["Butyric acid (butanoic acid)", "Caproic acid (hexanoic acid)", "Propionic acid (propanoic acid)"]},
+  {"q": "What is the common name for the two-carbon aliphatic carboxylic acid?", "correct": "Acetic acid", "wrong": ["Formic acid", "Propionic acid", "Oxalic acid"]},
+  {"q": "What is the common name for the one-carbon aliphatic carboxylic acid?", "correct": "Formic acid", "wrong": ["Acetic acid", "Methanoic acid only (no common name)", "Oxalic acid"]},
+  {"q": "The functional group of a carboxylic acid consists of which atoms?", "correct": "–COOH", "wrong": ["–CHO", "–OH only", "–C=O only"]}
 ];
+
+const quizMedium = [
+  {"q": "Why can't Greek letters be mixed with IUPAC numbers when naming carboxylic acids?", "correct": "Greek letters belong only to the common-name system and Arabic numerals only to the IUPAC system — the two conventions must not be combined", "wrong": ["Greek letters and numbers refer to different molecules entirely", "Greek letters are only used for aromatic acids", "There is no rule against mixing them"]},
+  {"q": "In 3-bromobutanoic acid, on which carbon is the bromine substituent?", "correct": "C-3 (the β carbon)", "wrong": ["C-1 (the carboxyl carbon)", "C-2 (the α carbon)", "C-4 (the terminal carbon)"]},
+  {"q": "In 3,4-dichloropentanoic acid, at which carbons are the chlorine atoms located?", "correct": "C-3 and C-4", "wrong": ["C-1 and C-2", "C-2 and C-3", "C-4 and C-5"]},
+  {"q": "In 2-ethylbutanoic acid, at which carbon is the ethyl substituent attached?", "correct": "C-2 (the α carbon)", "wrong": ["C-1 (the carboxyl carbon)", "C-3 (the β carbon)", "C-4 (the terminal carbon)"]},
+  {"q": "In 4-chlorobenzoic acid, the chlorine is positioned:", "correct": "Para to the –COOH group", "wrong": ["Ortho to the –COOH group", "Meta to the –COOH group", "On the carboxyl carbon itself"]},
+  {"q": "What is the IUPAC name of α-methylbutyric acid?", "correct": "2-methylbutanoic acid", "wrong": ["3-methylbutanoic acid", "2-methylpropanoic acid", "4-methylbutanoic acid"]},
+  {"q": "What IUPAC name corresponds to α,β-dimethylvaleric acid?", "correct": "2,3-dimethylpentanoic acid", "wrong": ["3,4-dimethylpentanoic acid", "2,3-dimethylbutanoic acid", "2,4-dimethylpentanoic acid"]},
+  {"q": "In γ-phenylbutyric acid, the phenyl group is attached at which IUPAC-numbered carbon?", "correct": "C-4", "wrong": ["C-1", "C-2", "C-3"]},
+  {"q": "What is the IUPAC name of γ-chloro-α-methylbutyric acid?", "correct": "4-chloro-2-methylbutanoic acid", "wrong": ["2-chloro-4-methylbutanoic acid", "4-chloro-3-methylbutanoic acid", "3-chloro-2-methylbutanoic acid"]},
+  {"q": "α-hydroxypropionic acid is more commonly known as:", "correct": "Lactic acid", "wrong": ["Acetic acid", "Formic acid", "Glycolic acid"]},
+  {"q": "At which carbon of lactic acid is the hydroxyl group located, in both naming systems?", "correct": "C-2 (the α carbon)", "wrong": ["C-1 (the carboxyl carbon)", "C-3 (the β carbon)", "C-4 (the γ carbon)"]},
+  {"q": "In 3-(p-chlorophenyl)butanoic acid, the aryl substituent is attached at:", "correct": "C-3", "wrong": ["C-1", "C-2", "C-4"]},
+  {"q": "Why is succinic acid's IUPAC name 'butanedioic acid' rather than dropping the alkane's final 'e'?", "correct": "The '-dioic acid' suffix retains the alkane's terminal 'e', unlike the mono-acid suffix '-oic acid'", "wrong": ["Diacids never follow standard IUPAC rules", "It is simply a historical exception with no pattern", "The 'e' is required to indicate two carboxyl groups explicitly"]},
+  {"q": "Glutaric acid, HOOC–(CH2)3–COOH, is named as a five-carbon diacid because:", "correct": "Both carboxyl carbons are counted as part of the main chain", "wrong": ["Only the CH2 carbons are counted", "It actually has five CH2 groups", "The 'penta-' prefix refers to the number of hydrogens"]},
+  {"q": "Which diacid has more carbons in its main chain, adipic acid or pimelic acid?", "correct": "Pimelic acid (7 carbons)", "wrong": ["Adipic acid (6 carbons) — they are equal", "Adipic acid has more (8 carbons)", "They both have 5 carbons"]},
+  {"q": "Which of maleic acid and fumaric acid has both –COOH groups on the same side of the double bond?", "correct": "Maleic acid (cis)", "wrong": ["Fumaric acid (trans)", "Neither — both are trans", "Both isomers have this feature"]},
+  {"q": "Maleic acid and fumaric acid are historically significant because they helped establish:", "correct": "Cis–trans (geometric) isomerism", "wrong": ["The octet rule", "Resonance theory", "Markovnikov's rule"]},
+  {"q": "Why are the first four aliphatic carboxylic acids miscible with water while the five-carbon acid is only partly soluble?", "correct": "The growing nonpolar hydrocarbon chain increasingly outweighs the polar carboxyl group's water affinity", "wrong": ["Water reacts chemically with the first four acids only", "The five-carbon acid has no hydroxyl group", "Hydrogen bonding stops after four carbons"]},
+  {"q": "Why do carboxylic acids have higher boiling points than alcohols of similar molar mass?", "correct": "They form hydrogen-bonded dimers, effectively doubling the vaporizing mass", "wrong": ["They are non-polar and pack more tightly", "They contain more carbon atoms on average", "Their oxygen atoms are less electronegative"]},
+  {"q": "Why is a carboxylic acid a stronger acid than a comparable alcohol?", "correct": "Its conjugate base (carboxylate) is resonance-stabilized over two oxygens, unlike the localized alkoxide", "wrong": ["Carboxylic acids contain more hydrogen atoms", "Alcohols cannot ionize under any conditions", "Carboxylic acids are less polar than alcohols"]},
+  {"q": "What structural feature allows the carboxylate anion, unlike the alkoxide anion, to delocalize its negative charge?", "correct": "Two equivalent oxygen atoms on the same carbon that can share the charge by resonance", "wrong": ["An extra hydrogen atom on the anion", "A triple bond between carbon and oxygen", "The presence of an alkyl chain"]},
+  {"q": "Between an acid with pKa 3.5 and one with pKa 4.5, which ionizes more in water?", "correct": "The one with pKa 3.5", "wrong": ["The one with pKa 4.5", "They ionize equally", "Neither ionizes in water"]},
+  {"q": "An electron-withdrawing group increases acidity partly by affecting the neutral acid's O–H bond how?", "correct": "It increases the O–H bond's polarity, making the proton easier to remove", "wrong": ["It converts the O–H bond into a C–H bond", "It removes the O–H bond entirely", "It has no effect on the O–H bond, only the anion"]},
+  {"q": "Between fluoroacetic acid and chloroacetic acid, which is the stronger acid?", "correct": "Fluoroacetic acid", "wrong": ["Chloroacetic acid", "They are equally strong", "Neither is a valid acid"]},
+  {"q": "Rank monochloroacetic, dichloroacetic, and trichloroacetic acid by acid strength.", "correct": "Monochloro < dichloro < trichloroacetic acid", "wrong": ["Trichloro < dichloro < monochloroacetic acid", "All three are equal in strength", "Dichloro < monochloro < trichloroacetic acid"]},
+  {"q": "Roughly how much stronger an acid is chloroacetic acid compared with acetic acid?", "correct": "About 100 times stronger", "wrong": ["About 10 times stronger", "About 1,000 times stronger", "About the same strength"]},
+  {"q": "Roughly how much stronger an acid is trichloroacetic acid compared with acetic acid?", "correct": "More than 10,000 times stronger", "wrong": ["About 10 times stronger", "About 100 times stronger", "About 1,000 times stronger"]},
+  {"q": "Between CH3ClCHCOOH and ClCH2CH2COOH, which is more acidic?", "correct": "CH3ClCHCOOH, since its chlorine is closer to –COOH", "wrong": ["ClCH2CH2COOH, since its chlorine is farther from –COOH", "Both are equally acidic", "Neither is more acidic — position doesn't matter"]},
+  {"q": "Why does a substituent's inductive effect weaken as it moves farther from –COOH?", "correct": "Inductive effects are transmitted through sigma bonds and fade with each additional bond of separation", "wrong": ["Inductive effects only work through space, not bonds", "Distance has no real effect on inductive strength", "Farther substituents become electron-withdrawing instead"]},
+  {"q": "Oxidizing a primary alcohol to a carboxylic acid proceeds through which intermediate?", "correct": "An aldehyde", "wrong": ["A ketone", "An ether", "An alkene"]},
+  {"q": "Which reagents can oxidize a primary alcohol to a carboxylic acid?", "correct": "KMnO4 or chromic acid (H2CrO4)", "wrong": ["NaBH4 or LiAlH4", "HCl or H2SO4 alone", "NaOH alone"]},
+  {"q": "The oxidation of a primary alcohol to a carboxylic acid typically requires:", "correct": "The presence of an acid catalyst", "wrong": ["A basic catalyst only", "No catalyst at all", "A radical initiator"]},
+  {"q": "When toluene is oxidized with KMnO4/KOH under heat, the immediate product (before acidification) is:", "correct": "Potassium benzoate (Ar–COOK)", "wrong": ["Benzoic acid directly", "Benzyl alcohol", "Benzaldehyde"]},
+  {"q": "What reagent converts the potassium carboxylate salt from alkylbenzene oxidation into the free acid?", "correct": "H3O+ (aqueous acid)", "wrong": ["NaOH", "KMnO4", "Dry ether"]},
+  {"q": "Why do both toluene and propylbenzene give benzoic acid when oxidized with KMnO4/KOH?", "correct": "The entire alkyl side chain is oxidized back to a single carboxyl group on the ring, regardless of chain length", "wrong": ["Both molecules are actually identical", "Propylbenzene first loses two carbons as CO2 before oxidation begins", "KMnO4 only reacts with one-carbon chains"]},
+  {"q": "The Grignard synthesis of a carboxylic acid from R–MgX and CO2 changes the carbon skeleton by:", "correct": "Adding one carbon atom", "wrong": ["Adding two carbon atoms", "Removing one carbon atom", "Leaving the carbon count unchanged"]},
+  {"q": "What solvent is specified for the reaction of a Grignard reagent with CO2?", "correct": "Dry ether", "wrong": ["Water", "Dimethyl sulfoxide (DMSO)", "Aqueous alkali"]},
+  {"q": "What is the immediate product before acidification when R–MgX reacts with CO2?", "correct": "A magnesium carboxylate salt, R–COOMgX", "wrong": ["The free carboxylic acid, RCOOH", "An aldehyde, RCHO", "A nitrile, RC≡N"]},
+  {"q": "Acidifying the Grignard-derived carboxylate salt with H3O+ produces RCOOH plus which byproduct?", "correct": "Mg(OH)Br", "wrong": ["MgBr2 only", "Mg(OH)2 only", "MgCO3"]},
+  {"q": "Which reagent reacts with an alkyl halide to form a nitrile in the source's method?", "correct": "Sodium cyanide (NaCN)", "wrong": ["Sodium hydroxide (NaOH)", "Potassium permanganate (KMnO4)", "Ammonia (NH3)"]},
+  {"q": "What solvent allows the alkyl halide + NaCN reaction to occur rapidly and exothermically at room temperature?", "correct": "Dimethyl sulfoxide (DMSO)", "wrong": ["Dry ether", "Water", "Chromic acid"]},
+  {"q": "What functional group is present in a nitrile?", "correct": "–C≡N", "wrong": ["–C≡C–", "–C=N–", "–CHO"]},
+  {"q": "The inorganic compound containing the nitrile-type group is called:", "correct": "Cyanide", "wrong": ["Cyanate", "Amide", "Isocyanide"]},
+  {"q": "Acid-catalyzed hydrolysis of a nitrile (RC≡N + H2O) produces:", "correct": "RCOOH and NH4+", "wrong": ["RCOO− and NH3", "RCH2NH2", "RCHO and HCN"]},
+  {"q": "Base-catalyzed hydrolysis of a nitrile produces:", "correct": "RCOO− and NH3", "wrong": ["RCOOH and NH4+", "RCONH2", "RCH2OH"]},
+  {"q": "Nitrile hydrolysis is considered a two-step route to a carboxylic acid from an alkyl halide because:", "correct": "The alkyl halide must first be converted to a nitrile with NaCN, then that nitrile is hydrolyzed", "wrong": ["The alkyl halide reacts twice with the same reagent", "Two equivalents of NaCN are always required", "The hydrolysis step must be repeated twice"]},
+  {"q": "What key reagent distinguishes the Grignard/CO2 route from the nitrile route when extending a chain by one carbon?", "correct": "CO2 supplies the new carbon in the Grignard route, while CN− supplies it in the nitrile route", "wrong": ["Both routes use CO2 as the carbon source", "Both routes use NaCN as the carbon source", "Neither route actually adds a new carbon"]},
+  {"q": "A substituent positioned nearer to the –COOH group will, all else being equal:", "correct": "Exert a stronger inductive effect on acidity than one farther away", "wrong": ["Exert a weaker inductive effect than one farther away", "Have exactly the same effect regardless of distance", "Only affect boiling point, never acidity"]},
+  {"q": "Which pair correctly matches a common diacid with its IUPAC suffix pattern?", "correct": "Adipic acid — hexanedioic acid", "wrong": ["Adipic acid — hexanoic acid", "Adipic acid — hexandiol", "Adipic acid — hexanamide"]},
+  {"q": "Aliphatic nitriles are commonly prepared by reacting an alkyl halide with:", "correct": "Sodium cyanide (NaCN)", "wrong": ["Sodium hydroxide (NaOH)", "Potassium permanganate (KMnO4)", "Ammonia (NH3)"]}
+];
+
+const quizHard = [
+  {"q": "Which of these correctly ranks acetic, chloroacetic, dichloroacetic, and trichloroacetic acid from weakest to strongest?", "correct": "Acetic < chloroacetic < dichloroacetic < trichloroacetic", "wrong": ["Trichloroacetic < dichloroacetic < chloroacetic < acetic", "Acetic < dichloroacetic < chloroacetic < trichloroacetic", "All four acids are equal in strength"]},
+  {"q": "Why are carboxylic acids (pKa ≈ 4–5) so much more acidic than alcohols (pKa ≈ 15–16)?", "correct": "The carboxylate anion delocalizes charge by resonance over two oxygens, while the alkoxide's charge stays localized on one", "wrong": ["Alcohols cannot form anions at all", "Carboxylic acids contain more carbon atoms, which increases acidity", "Alcohols have a stronger O–H bond due to hydrogen bonding with water"]},
+  {"q": "Which is the stronger acid: 3-chlorobutanoic acid or 4-chlorobutanoic acid, and why?", "correct": "3-chlorobutanoic acid, because its chlorine is closer to –COOH, giving a stronger inductive effect", "wrong": ["4-chlorobutanoic acid, because terminal substituents are always more acidic", "They are equally acidic since both contain one chlorine", "3-chlorobutanoic acid is weaker because chlorine at C-3 donates electron density"]},
+  {"q": "The comparison CH3ClCHCOOH > ClCH2CH2COOH in acid strength illustrates which principle?", "correct": "Proximity — an electron-withdrawing group closer to –COOH has a stronger inductive effect", "wrong": ["Electronegativity alone, independent of position", "Only the total number of chlorine atoms matters, not position", "Chlorine only affects acidity when at the terminal carbon"]},
+  {"q": "Converting 1-bromopropane to butanoic acid using the source's methods requires which sequence?", "correct": "NaCN in DMSO to form butyronitrile, then hydrolysis with aqueous acid", "wrong": ["Direct oxidation with KMnO4", "Reaction with CO2 in dry ether only", "Treatment with KOH/heat followed by H3O+"]},
+  {"q": "What is the key reagent difference between the Grignard route and the nitrile route for adding one carbon to an alkyl halide?", "correct": "The Grignard route uses CO2 as the carbon source; the nitrile route uses cyanide (CN−)", "wrong": ["The Grignard route uses NaCN; the nitrile route uses CO2", "Both routes use the same carbon source, CO2", "Neither route actually changes the carbon count"]},
+  {"q": "Oxidizing R–CH2OH to RCOOH proceeds through which sequence of steps?", "correct": "Alcohol → aldehyde (via KMnO4/H2CrO4) → carboxylic acid (further oxidation, acid catalyst)", "wrong": ["Alcohol → ketone → carboxylic acid", "Alcohol → carboxylic acid directly, with no intermediate", "Alcohol → ether → carboxylic acid"]},
+  {"q": "Following the pattern of Table 2's diacids, what would the IUPAC name of HOOC–(CH2)6–COOH be?", "correct": "Octanedioic acid", "wrong": ["Heptanedioic acid", "Nonanedioic acid", "Hexanedioic acid"]},
+  {"q": "The trans isomer of 2-butenedioic acid, historically important for the discovery of geometric isomerism, is:", "correct": "Fumaric acid", "wrong": ["Maleic acid", "Succinic acid", "Malonic acid"]},
+  {"q": "An electron-withdrawing group raises acidity by affecting both the acid and its anion. How?", "correct": "It polarizes the O–H bond in the acid and disperses/stabilizes charge in the anion", "wrong": ["It only affects the anion, never the neutral acid", "It only affects the neutral acid, never the anion", "It weakens the C=O bond exclusively, with no effect on O–H or the anion"]},
+  {"q": "How do an EWG and an EDG differ in their effect on O–H bond polarity and anion stability?", "correct": "EWG increases O–H polarity and stabilizes the anion; EDG decreases O–H polarity and destabilizes the anion", "wrong": ["Both EWG and EDG increase O–H polarity equally", "EWG destabilizes the anion while EDG stabilizes it", "Neither substituent type affects O–H bond polarity"]},
+  {"q": "Given that trichloroacetic acid is >10,000× stronger than acetic acid, how would trifluoroacetic acid likely compare to trichloroacetic acid?", "correct": "Trifluoroacetic acid would be expected to be even more acidic, since F is more electronegative than Cl", "wrong": ["Trifluoroacetic acid would be weaker, since fluorine is a poor inductive withdrawer", "They would be identical in acidity", "Trifluoroacetic acid would not ionize at all"]},
+  {"q": "What is the correct reagent sequence to convert toluene into benzoic acid?", "correct": "KMnO4/KOH with heat to form potassium benzoate, then H3O+ to liberate the acid", "wrong": ["H3O+ first, then KMnO4/KOH", "NaCN in DMSO, then hydrolysis", "Mg in dry ether, then CO2"]},
+  {"q": "Why do toluene and propylbenzene both give benzoic acid on oxidation with KMnO4/KOH?", "correct": "The entire alkyl side chain, regardless of length, is oxidized back to a single carboxyl group on the ring", "wrong": ["Propylbenzene is first converted to toluene before oxidation", "Only the terminal carbon of the propyl chain reacts", "KMnO4 cannot oxidize chains longer than one carbon, so no reaction occurs for propylbenzene"]},
+  {"q": "If the chlorine in 4-chlorobenzoic acid were moved to the position adjacent to the carboxyl-bearing ring carbon, the compound would be named:", "correct": "2-chlorobenzoic acid", "wrong": ["3-chlorobenzoic acid", "4-chlorobenzoic acid (unchanged)", "1-chlorobenzoic acid"]},
+  {"q": "In 3,4-dichloropentanoic acid, which chlorine contributes more to the acidity increase?", "correct": "The C-3 chlorine, since it is closer to –COOH", "wrong": ["The C-4 chlorine, since it is farther and thus stronger", "Both contribute exactly equally regardless of position", "Neither chlorine affects acidity since pentanoic acid has no acidic protons"]},
+  {"q": "What is wrong with the name '3-methylbutyric acid'?", "correct": "It mixes an Arabic numeral (IUPAC-style) with a common name (butyric acid)", "wrong": ["It uses too few carbons for a valid structure", "Butyric acid cannot have a methyl substituent", "Nothing is wrong; it is a fully correct and standard name"]},
+  {"q": "Which order correctly ranks formic, acetic, propionic, and butyric acid by expected water solubility (all still miscible)?", "correct": "Formic > acetic > propionic > butyric", "wrong": ["Butyric > propionic > acetic > formic", "All four have identical solubility", "Propionic > formic > butyric > acetic"]},
+  {"q": "Why does caproic acid still have a distinctly unpleasant odor while much higher acids are nearly odorless?", "correct": "Caproic acid (6 carbons) is still volatile enough to be detected, unlike longer, far less volatile acids", "wrong": ["Caproic acid contains a nitrile group that produces odor", "Higher acids chemically decompose and lose their carboxyl group", "Odor is unrelated to volatility for carboxylic acids"]},
+  {"q": "Base-catalyzed hydrolysis of an unknown nitrile gives sodium propanoate and ammonia. What is the nitrile?", "correct": "Propanenitrile (CH3CH2C≡N)", "wrong": ["Acetonitrile (CH3C≡N)", "Butanenitrile (CH3CH2CH2C≡N)", "Benzonitrile (C6H5C≡N)"]},
+  {"q": "Both the Grignard route and the nitrile route change the carbon count of the product how?", "correct": "Both add exactly one carbon to the original alkyl skeleton", "wrong": ["The Grignard route adds two carbons; the nitrile route adds one", "Neither route changes the carbon count", "The nitrile route removes one carbon"]},
+  {"q": "Why does a single Lewis structure with the negative charge fixed on one oxygen misrepresent the carboxylate ion?", "correct": "The true structure is a resonance hybrid sharing the charge equally over both oxygens", "wrong": ["Carboxylate ions never carry a negative charge", "The charge is actually located entirely on the carbon atom", "Only one oxygen in a carboxylate can ever bear a charge, so the structure is correct"]},
+  {"q": "A benzoic acid bearing a chlorine at C-4 and a methyl group at C-3 would be systematically named:", "correct": "4-chloro-3-methylbenzoic acid", "wrong": ["3-chloro-4-methylbenzoic acid", "4-chloro-3-methylphenol", "3,4-dichlorobenzoic acid"]},
+  {"q": "Rank the acidity of 2-fluoropropanoic acid, 2-chloropropanoic acid, and 3-chloropropanoic acid.", "correct": "2-fluoropropanoic > 2-chloropropanoic > 3-chloropropanoic", "wrong": ["3-chloropropanoic > 2-chloropropanoic > 2-fluoropropanoic", "2-chloropropanoic > 2-fluoropropanoic > 3-chloropropanoic", "All three acids have identical acidity"]},
+  {"q": "Why does pentanedioic acid (glutaric acid) keep the final 'e' of 'pentane', while pentanoic acid drops it?", "correct": "The '-dioic acid' suffix is added onto the intact alkane stem, whereas '-oic acid' begins with a vowel sound requiring the 'e' to be dropped", "wrong": ["Diacids are named using a completely different, unrelated system", "It is a random exception with no underlying pattern", "Both suffixes actually drop the 'e'; 'pentanedioic' is a common misspelling"]},
+  {"q": "A carboxylic acid has an unusually low pKa of 2.9. What structural feature most plausibly explains this?", "correct": "One or more strongly electron-withdrawing substituents (e.g., halogens) positioned near the carboxyl group", "wrong": ["A long, unbranched nonpolar alkyl chain", "An electron-donating alkyl substituent at the α-carbon", "The complete absence of any resonance in the carboxylate anion"]},
+  {"q": "Placing HCl, carboxylic acids, and alcohols in order of decreasing acid strength gives:", "correct": "HCl > carboxylic acids > alcohols", "wrong": ["Alcohols > carboxylic acids > HCl", "Carboxylic acids > HCl > alcohols", "All three are equally acidic"]},
+  {"q": "Why is 4-chlorobenzoic acid more acidic than unsubstituted benzoic acid?", "correct": "Chlorine's electron-withdrawing inductive effect helps stabilize the carboxylate anion", "wrong": ["Chlorine donates electron density that stabilizes the neutral acid", "Chlorine has no measurable effect on the ring's acidity", "Benzoic acid cannot be substituted without losing acidity entirely"]},
+  {"q": "Which synthesis route correctly converts ethanol into propanoic acid, adding one carbon?", "correct": "Ethanol → bromoethane → ethylmagnesium bromide (dry ether) → + CO2 → acidify with H3O+", "wrong": ["Ethanol → oxidation with KMnO4 directly to propanoic acid", "Ethanol → NaCN in DMSO → hydrolysis", "Ethanol → benzene ring formation → oxidation"]},
+  {"q": "Between a carboxylic acid and its methyl ester of similar molecular weight, which has the higher boiling point, and why?", "correct": "The carboxylic acid, because it forms hydrogen-bonded dimers that effectively double the vaporizing mass", "wrong": ["The ester, because esters are always more polar than acids", "They have identical boiling points since both contain oxygen", "The ester, because it lacks any intermolecular forces"]},
+  {"q": "If a molecule has both an EWG and an EDG at similar distances from –COOH, the net effect on acidity would be:", "correct": "A balance between the two opposing inductive influences, depending on which is stronger", "wrong": ["Always a net increase in acidity, regardless of substituent strength", "Always a net decrease in acidity, regardless of substituent strength", "No effect at all, since the two substituents always cancel exactly"]},
+  {"q": "Why does acidity increase so dramatically going from mono- to di- to trichloroacetic acid?", "correct": "Each additional chlorine adds its own inductive electron-withdrawing contribution, and the effects are cumulative", "wrong": ["Only the total molecular weight determines acidity, not the substituents", "Chlorine atoms interfere with each other and reduce the overall effect", "Acidity increase is due to a change in the number of –COOH groups, not chlorine"]},
+  {"q": "Between 2,2-dichlorobutanoic acid and 3,4-dichlorobutanoic acid, which would be the stronger acid?", "correct": "2,2-dichlorobutanoic acid, since both chlorines are adjacent to –COOH", "wrong": ["3,4-dichlorobutanoic acid, since farther substituents are always stronger", "They are equally acidic, since both have two chlorines", "Neither is acidic, since dichloro substitution destroys the –COOH group"]},
+  {"q": "Why must the ether used in the Grignard/CO2 reaction be dry (anhydrous)?", "correct": "Trace water would destroy the highly reactive Grignard reagent before it could react with CO2", "wrong": ["Dry ether is required to dissolve CO2 gas", "Water would react with CO2 to prevent carboxylate formation", "Grignard reagents are unaffected by water, so this is just a precaution with no real chemical basis"]},
+  {"q": "Why does acid-catalyzed nitrile hydrolysis give RCOOH while base-catalyzed hydrolysis gives RCOO−?", "correct": "Under acid, the product stays protonated (with NH4+ forming); under base, OH− deprotonates the acid as it forms (with NH3 forming)", "wrong": ["Acidic and basic hydrolysis actually give identical products in all cases", "Base-catalyzed hydrolysis does not involve water at all", "Acid-catalyzed hydrolysis produces RCOO− while base-catalyzed produces RCOOH — the reverse of the real outcome"]},
+  {"q": "Higher carboxylic acids can still hydrogen-bond via –COOH yet are virtually insoluble in water. Why?", "correct": "Their long nonpolar hydrocarbon chains dominate over the modest water affinity of the single carboxyl group", "wrong": ["They no longer contain a carboxyl group at higher chain lengths", "Hydrogen bonding stops working once a molecule exceeds four carbons", "Water actively repels all polar functional groups above five carbons"]},
+  {"q": "Which sequence would convert 1-bromopentane into hexanoic acid?", "correct": "NaCN in DMSO to form hexanenitrile, then acid hydrolysis (or Grignard formation + CO2, then acidify)", "wrong": ["Direct oxidation of 1-bromopentane with KMnO4", "Treatment with KOH/heat followed by H3O+ only", "Reaction with H2O and NH4+ directly"]},
+  {"q": "Why do the Grignard and nitrile routes change the product's carbon count, while alcohol oxidation and alkylbenzene oxidation do not?", "correct": "The Grignard route incorporates a carbon from CO2 and the nitrile route from CN−, whereas oxidation methods convert an existing carbon into the carboxyl carbon", "wrong": ["All four methods actually add one carbon each", "Alcohol oxidation adds a carbon from the oxidizing agent itself", "Alkylbenzene oxidation always removes one ring carbon"]},
+  {"q": "A compound is found to be about 100 times more acidic than acetic acid. What is it most likely to be, based on the source?", "correct": "Chloroacetic acid", "wrong": ["Dichloroacetic acid", "Trichloroacetic acid", "Fluoroacetic acid"]},
+  {"q": "Which statement best unifies the source's overall picture of substituent effects on acidity?", "correct": "Any factor stabilizing the carboxylate anion more than the neutral acid — via resonance, electron withdrawal, or proximity — increases acidity", "wrong": ["Only the total number of carbon atoms in the molecule determines acidity", "Acidity is entirely independent of substituent identity or position", "Electron-donating groups always increase acidity regardless of position"]}
+];
+
+const quizLevels = { easy: quizEasy, medium: quizMedium, hard: quizHard };
+let quizCurrentLevel = 'easy';
+let quizData = quizLevels[quizCurrentLevel];
 
 function shuffle(arr){
   const a = arr.slice();
@@ -893,6 +1162,16 @@ function buildQuiz(){
 buildQuiz();
 document.getElementById('quiz-reset').addEventListener('click', buildQuiz);
 document.getElementById('quiz-reset-bottom').addEventListener('click', ()=>{ buildQuiz(); window.scrollTo({top:document.getElementById('quiz').offsetTop-70, behavior:'smooth'}); });
+document.querySelectorAll('#quiz-level-row [data-quiz-level]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#quiz-level-row [data-quiz-level]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    quizCurrentLevel = btn.dataset.quizLevel;
+    quizData = quizLevels[quizCurrentLevel];
+    buildQuiz();
+    window.scrollTo({top:document.getElementById('quiz').offsetTop-70, behavior:'smooth'});
+  });
+});
 
 /* animate bar fill widths after paint on diagrams tab first view */
 document.querySelector('[data-target="diagrams"]').addEventListener('click', ()=>{
